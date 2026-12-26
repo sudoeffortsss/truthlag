@@ -9,9 +9,9 @@
  * timestamp of every version. That is what makes the whole point-in-time design possible
  * from data that still exists today (BLUEPRINT.md section 3).
  *
- * Two fields are deliberately absent because the registry does not retain them:
- * historical maintainer lists, and when a deprecation happened. Their absence is
- * reported rather than guessed at.
+ * Two things are absent. Maintainer lists are kept by the registry for every version,
+ * but the ingest step drops them, so that signal is untested (FINDINGS.md F19). When a
+ * deprecation happened is not kept at all. Both are reported rather than guessed at.
  */
 
 import type { PGlite } from "@electric-sql/pglite";

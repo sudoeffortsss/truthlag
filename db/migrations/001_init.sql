@@ -106,9 +106,9 @@ CREATE INDEX package_version_time_idx ON package_version (pkg_name, published_at
 -- Deliberately a separate table from package_version so that a bug in the
 -- reconstruction is fixed by recomputing this table alone.
 --
--- Fields NOT here, because the registry does not retain them (BLUEPRINT.md
--- section 3): historical maintainer lists, deprecation timestamps. That gap is
--- reported, not hidden.
+-- Fields NOT here: maintainer lists, which the registry keeps for every version
+-- and this table never picked up (FINDINGS.md F19), and deprecation timestamps,
+-- which it does not retain (BLUEPRINT.md section 3). Both gaps are reported.
 
 CREATE TABLE snapshot (
   pkg_name              text    NOT NULL,
@@ -132,7 +132,8 @@ CREATE TABLE snapshot (
 -- ---------------------------------------------------------------------------
 -- (5) outcome: what actually happened after the scoring date
 -- ---------------------------------------------------------------------------
--- kind = 'advisory'   GHSA published in-window affecting the version live at D.
+-- kind = 'advisory'   GHSA published in-window that names the package, whatever
+--                     version it affects; see FINDINGS.md F18.
 --                     MAL-* is excluded on purpose; see FINDINGS.md F3.
 -- kind = 'deprecated' current deprecation flag. Weak: npm stores no timestamp.
 -- kind = 'abandoned'  was actively releasing before D, then stopped entirely.

@@ -1,0 +1,45 @@
+{
+ "only_github_returned": 47,
+ "of_those_withdrawn_before_the_probe": 47,
+ "only_osv_returned": 57,
+ "only_osv_by_package": {
+  "n8n": 57
+ },
+ "github_advisories_read_for_those": {
+  "n8n": 100
+ },
+ "packages_osv_returned_nothing_for": {
+  "eslint": {
+   "GHSA-p5wg-g6qr-c7cg": "2026-02-03"
+  },
+  "fast-redact": {
+   "GHSA-ffrw-9mx8-89p8": "2025-11-20"
+  },
+  "jquery": {
+   "GHSA-257q-pv89-v3xv": "2024-05-15"
+  },
+  "npm": {
+   "GHSA-3966-f6p6-2qr9": "2026-02-06"
+  },
+  "papaparse": {
+   "GHSA-798h-g4j5-5537": "2025-06-16"
+  },
+  "stylelint": {
+   "GHSA-f7xj-rg7h-mc87": "2023-07-13"
+  }
+ },
+ "cases": 643,
+ "cases_with_no_advisory_in_the_export": [],
+ "cases_with_only_withdrawn_advisories": {
+  "@goauthentik/api": "2026-07-31",
+  "bootstrap-sass": "2025-09-11",
+  "cacheable-request": "2023-02-14",
+  "cesium": "2023-12-19",
+  "eslint": "2026-02-03",
+  "fast-redact": "2025-11-20",
+  "jquery": "2024-05-15",
+  "npm": "2026-02-06",
+  "papaparse": "2025-06-16",
+  "stylelint": "2023-07-13"
+ }
+}

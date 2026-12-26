@@ -2,8 +2,8 @@
  * What each model arm is actually asked, and why there is more than one question.
  *
  * The retrospective arm established that every health signal in this dataset runs
- * backwards: `age` scores 0.357, and inverted it scores 0.643, the best number in the
- * benchmark. Packages that later received an advisory were fresher, shipped more often,
+ * backwards: `age` scores 0.357, and inverted it scores 0.643, higher than any of the five
+ * rules as written. Packages that later received an advisory were fresher, shipped more often,
  * and were more downloaded than those that did not. "Stale means risky" is not merely
  * unhelpful here, it is a reliable way to be wrong.
  *

@@ -40,21 +40,27 @@ DOWNLOADS_DELAY = 0.35
 
 
 def get(url, timeout=25, retries=4):
+    """The reply, or None when npm says there is no such package.
+
+    404 is a name npm does not have and 405 is one it cannot have (an advisory lists
+    `novu/api`). Everything else that still fails after the retries stops the run: a
+    request that failed used to come back as None too, and the callers read that as "not a
+    package" or "no downloads" (FINDINGS.md F14).
+    """
     for attempt in range(retries):
         try:
             with urllib.request.urlopen(url, timeout=timeout) as r:
                 return json.loads(r.read())
         except urllib.error.HTTPError as e:
-            if e.code in (429, 500, 502, 503) and attempt < retries - 1:
-                time.sleep(2**attempt)
-                continue
-            return None
+            if e.code in (404, 405):
+                return None
+            if e.code not in (429, 500, 502, 503) or attempt == retries - 1:
+                raise
+            time.sleep(2**attempt)
         except Exception:
-            if attempt < retries - 1:
-                time.sleep(1 + attempt)
-                continue
-            return None
-    return None
+            if attempt == retries - 1:
+                raise
+            time.sleep(1 + attempt)
 
 
 def collect_ghsa_packages():
@@ -145,7 +151,10 @@ def downloads_at_d(names):
         if not isinstance(d, dict) or "error" in d:
             raise RuntimeError(f"bulk downloads batch at {i} failed: {str(d)[:160]}")
         for k, v in d.items():
-            out[k] = (v or {}).get("downloads", 0) if isinstance(v, dict) else 0
+            # npm answers null for a name it has no figure for. That is not 0 either.
+            if not isinstance(v, dict) or "downloads" not in v:
+                raise RuntimeError(f"no download figure for {k}: {str(v)[:160]}")
+            out[k] = v["downloads"]
         if (i // 128) % 5 == 0:
             print(f"  downloads {min(i+128, len(unscoped))}/{len(unscoped)} unscoped", flush=True)
 
@@ -153,7 +162,11 @@ def downloads_at_d(names):
         d = get(f"https://api.npmjs.org/downloads/point/{DOWNLOAD_WINDOW}/"
                 f"{urllib.parse.quote(n, safe='')}")
         time.sleep(DOWNLOADS_DELAY)
-        out[n] = d.get("downloads", 0) if isinstance(d, dict) else 0
+        # Writing a missing figure down as 0 is how 75 packages went missing from the
+        # frozen set after the first repair (FINDINGS.md F14).
+        if not isinstance(d, dict) or "downloads" not in d:
+            raise RuntimeError(f"no download figure for {n}: {str(d)[:160]}")
+        out[n] = d["downloads"]
         if j % 50 == 0:
             print(f"  downloads {j}/{len(scoped)} scoped", flush=True)
 

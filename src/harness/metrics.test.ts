@@ -61,13 +61,14 @@ describe("rule 2: abstention is separate from being wrong", () => {
       row({ pkg_name: "b", score: 0.1 }),
       row({ pkg_name: "c", is_case: true, score: null, abstain: true }),
       row({ pkg_name: "d", score: null, abstain: true }),
+      row({ pkg_name: "e", is_case: true, score: null, parse_status: "error" }),
     ];
     const m = computeMetrics("p", rows);
     expect(m.ok).toBe(true);
     if (!m.ok) return;
     expect(m.coverage.abstained).toBe(2);
-    expect(m.coverage.noAnswer).toBe(0);
-    // half the declined packages were cases
+    expect(m.coverage.noAnswer).toBe(1);
+    // half the declined packages were cases; the one that failed was not declined
     expect(m.guardrails.abstainHitRate).toBe(0.5);
   });
 });

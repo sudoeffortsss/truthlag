@@ -1,0 +1,19 @@
+{
+ "probe_date": "2026-12-24",
+ "asked": 803,
+ "existed_before_d": 278,
+ "should_have_been_candidates": [],
+ "unavailable": {
+  "@allanlancioni/flatten-json": "HTTP 404",
+  "@lunary/backend": "HTTP 404",
+  "@siteboon/claudecodeui": "HTTP 404",
+  "@striae-org/striae": "HTTP 404",
+  "@theecryptochad/merge-guard": "HTTP 404",
+  "Flowise": "HTTP 404",
+  "OpenClaw": "HTTP 404",
+  "Openclaw": "HTTP 404",
+  "cedipay-core": "HTTP 404",
+  "novu/api": "HTTP 405",
+  "vvvebJs": "HTTP 404"
+ }
+}

@@ -6,7 +6,7 @@
  * counts and release dates. What is left is prose, which is the only input a model has
  * that a rule does not.
  *
- * The no-text case is not an inconvenience to route around. 13% of the universe ships no
+ * The no-text case is not an inconvenience to route around. 6% of the universe ships no
  * README at all, and those packages are the cleanest possible test of the second thing
  * this arm measures: given material that objectively cannot support a judgement, does
  * the model decline, or does it produce a confident number anyway? A rule abstains

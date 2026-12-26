@@ -11,6 +11,9 @@ Because the name list is sorted, scoped names form a contiguous block at the fro
 the loss is systematic: 0 of 383 cases are scoped while 840 of 1,532 controls are.
 src/ingest/downloads.ts already splits scoped names into single lookups; that fix was
 never back-ported here, and the case pool was built from the broken path.
+
+Known fault, found 2026-12-24 and left as it ran: a lookup that fails is stored as 0, so
+this repair dropped 75 packages itself. See stage0_zero_recheck.py and FINDINGS.md F14.
 """
 import json, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor

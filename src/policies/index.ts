@@ -77,7 +77,7 @@ export const POPULARITY: Policy = {
   name: "popularity",
   description:
     "Download rank alone, more downloads meaning higher predicted risk. This direction " +
-    "is not a guess: 45% of our cases sit above a million monthly downloads, because a " +
+    "is not a guess: 37% of our cases sit above a million monthly downloads, because a " +
     "vulnerability has to be found to become an advisory and nobody audits a package " +
     "nobody uses (F4). The control group that matters.",
   score(input, ctx) {

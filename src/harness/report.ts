@@ -6,11 +6,22 @@
  *
  * This is the first place in the pipeline that reads `outcome`. Everything before it —
  * ingest, reconstruction, scoring — ran without ever seeing a label.
+ *
+ * The scores come from `latestScores`, the same function the results page uses. This file
+ * used to read the newest run by itself, so once the model arm had run it printed the
+ * model and no rules.
  */
 
+import { readFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { migrate, openDb } from "../db/migrate.js";
+import { readUniverse } from "../ingest/registry.js";
+import { isProbe, latestScores } from "../report/leaderboard.js";
 import { SCORING_DATE } from "../snapshot/build.js";
-import { computeMetrics, type Metrics, type ScoredPackage } from "./metrics.js";
+import { computeMetrics } from "./metrics.js";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 
 const HIDE_UNKNOWNS = process.argv.includes("--no-report-unknowns");
 
@@ -19,97 +30,54 @@ function pct(x: number): string {
 }
 
 async function main(): Promise<void> {
+  // Rule 3, enforced before anything is read, so it also answers on a fresh clone.
+  if (HIDE_UNKNOWNS) {
+    console.error(
+      `refusing to print a headline metric.\n` +
+        `  --no-report-unknowns suppresses the abstention and no_answer columns,\n` +
+        `  and an AUC without them is not a number this benchmark will stand behind.\n` +
+        `  See BLUEPRINT.md section 7, rule 3.`,
+    );
+    process.exit(2);
+  }
+
   const db = await openDb();
   try {
     await migrate(db);
 
-    const run = await db.query<{ id: string; universe_hash: string }>(
-      `SELECT id, universe_hash FROM run ORDER BY id DESC LIMIT 1`,
+    const { universe_hash: universeHash } = JSON.parse(
+      await readFile(join(ROOT, "universe", "universe.json"), "utf8"),
+    ) as { universe_hash: string };
+    const members = (await readUniverse()).map((m) => m.name);
+    const scores = (await latestScores(db, universeHash, members, SCORING_DATE)).filter(
+      (p) => !isProbe(p.policy),
     );
-    if (run.rows.length === 0) {
-      console.error("no run found; run src/policies/run.ts first");
+    if (scores.length === 0) {
+      console.error("no run found on the frozen universe; run src/policies/run.ts first");
       process.exit(1);
-    }
-    const runId = Number(run.rows[0]!.id);
-    const universeHash = run.rows[0]!.universe_hash;
-
-    const rows = await db.query<{
-      policy: string;
-      pkg_name: string;
-      score: number | null;
-      abstain: boolean;
-      parse_status: string;
-      cost_usd: string;
-      is_case: boolean;
-      releases_last_90d: number;
-      downloads_prior_month: string | null;
-    }>(
-      `SELECT ps.policy, ps.pkg_name, ps.score, ps.abstain, ps.parse_status, ps.cost_usd,
-              (o.pkg_name IS NOT NULL) AS is_case,
-              s.releases_last_90d, s.downloads_prior_month
-         FROM policy_score ps
-         JOIN snapshot s
-           ON s.pkg_name = ps.pkg_name AND s.as_of_date = ps.as_of_date
-         LEFT JOIN outcome o
-           ON o.pkg_name = ps.pkg_name AND o.as_of_date = ps.as_of_date
-          AND o.kind = 'advisory'
-        WHERE ps.run_id = $1
-        ORDER BY ps.policy, ps.pkg_name`,
-      [runId],
-    );
-
-    const byPolicy = new Map<string, ScoredPackage[]>();
-    const costByPolicy = new Map<string, number>();
-    for (const r of rows.rows) {
-      const list = byPolicy.get(r.policy) ?? [];
-      list.push({
-        pkg_name: r.pkg_name,
-        score: r.score === null ? null : Number(r.score),
-        abstain: r.abstain,
-        parse_status: r.parse_status,
-        is_case: r.is_case,
-        releases_last_90d: r.releases_last_90d,
-        downloads_prior_month:
-          r.downloads_prior_month === null ? null : Number(r.downloads_prior_month),
-      });
-      byPolicy.set(r.policy, list);
-      costByPolicy.set(r.policy, (costByPolicy.get(r.policy) ?? 0) + Number(r.cost_usd));
     }
 
     console.log(`truthlag report`);
-    console.log(`  run           : ${runId}`);
+    console.log(`  runs          : ${[...new Set(scores.map((p) => p.runId))].sort((a, b) => a - b).join(", ")}`);
     console.log(`  scoring date  : ${SCORING_DATE}`);
     console.log(`  universe hash : ${universeHash.slice(0, 16)}...`);
     console.log(`  headline      : AUC (case-control makes precision@k uninterpretable)\n`);
 
-    const results: Metrics[] = [];
-    for (const [policy, list] of byPolicy) {
-      results.push(computeMetrics(policy, list, costByPolicy.get(policy) ?? 0));
-    }
-    results.sort((a, b) => (a.ok ? a.auc : -1) < (b.ok ? b.auc : -1) ? 1 : -1);
-
-    // Rule 3, enforced at the point of printing rather than trusted to a convention.
-    if (HIDE_UNKNOWNS) {
-      console.error(
-        `refusing to print a headline metric.\n` +
-          `  --no-report-unknowns suppresses the abstention and no_answer columns,\n` +
-          `  and an AUC without them is not a number this benchmark will stand behind.\n` +
-          `  See BLUEPRINT.md section 7, rule 3.`,
-      );
-      process.exit(2);
-    }
+    const results = scores.map((p) => computeMetrics(p.policy, p.rows));
+    results.sort((a, b) => (b.ok ? b.auc : -1) - (a.ok ? a.auc : -1));
+    const width = Math.max(...results.map((m) => m.policy.length));
 
     console.log(
-      `  ${"policy".padEnd(12)} ${"AUC".padStart(6)} ${"95% CI".padStart(16)}  ` +
+      `  ${"policy".padEnd(width)} ${"AUC".padStart(6)} ${"95% CI".padStart(16)}  ` +
         `${"cases".padStart(5)} ${"ctrls".padStart(5)}  ${"scored".padStart(6)} ` +
         `${"abstain".padStart(7)} ${"no_ans".padStart(6)}  ${"top10%".padStart(6)} ` +
         `${"falseflag".padStart(9)}`,
     );
-    console.log(`  ${"-".repeat(101)}`);
+    console.log(`  ${"-".repeat(width + 89)}`);
 
     for (const m of results) {
       if (!m.ok) {
-        console.log(`  ${m.policy.padEnd(12)} REFUSED  ${m.reason}`);
+        console.log(`  ${m.policy.padEnd(width)} REFUSED  ${m.reason}`);
         continue;
       }
       const ci = `[${m.aucCi.lo.toFixed(3)}, ${m.aucCi.hi.toFixed(3)}]`;
@@ -119,7 +87,7 @@ async function main(): Promise<void> {
         ? "    n/a*"
         : pct(m.guardrails.activeControlFalseFlagRate);
       console.log(
-        `  ${m.policy.padEnd(12)} ${m.auc.toFixed(3).padStart(6)} ${ci.padStart(16)}  ` +
+        `  ${m.policy.padEnd(width)} ${m.auc.toFixed(3).padStart(6)} ${ci.padStart(16)}  ` +
           `${String(m.casesScored).padStart(5)} ${String(m.controlsScored).padStart(5)}  ` +
           `${pct(m.coverage.scoredFraction)} ${pct(m.coverage.abstainRate)} ` +
           `${pct(m.coverage.noAnswerRate)}  ` +
@@ -160,11 +128,11 @@ async function main(): Promise<void> {
           `policy has to beat`,
       );
       const beaten = results.filter(
-        (m) => m.ok && m.policy !== "popularity" && m.policy !== "random" &&
-          m.auc > baseline.auc,
+        (m) => m.ok && !m.policy.includes(":") && m.policy !== "popularity" &&
+          m.policy !== "random" && m.auc > baseline.auc,
       );
       console.log(
-        `\n  policies beating popularity: ` +
+        `\n  rules beating popularity: ` +
           (beaten.length === 0
             ? `none`
             : beaten.map((m) => (m.ok ? `${m.policy} (${m.auc.toFixed(3)})` : "")).join(", ")),
@@ -173,7 +141,7 @@ async function main(): Promise<void> {
 
     console.log(
       `\n  Reminder on interpretation: cases are packages that received a GHSA advisory,\n` +
-        `  and advisories are found by people looking. 45% of cases sit above a million\n` +
+        `  and advisories are found by people looking. 37% of cases sit above a million\n` +
         `  monthly downloads. These numbers measure agreement with where attention went,\n` +
         `  not with where danger was. See FINDINGS.md F4.`,
     );

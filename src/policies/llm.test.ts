@@ -1,12 +1,13 @@
 /**
- * The model arms are not run, but the parts that decide whether a run would be honest
- * are tested. A parser that quietly coerces bad output into a plausible number would
+ * The parts that decide whether a model run would be honest are tested here, without
+ * calling a model. A parser that quietly coerces bad output into a plausible number would
  * defeat the benchmark more thoroughly than any bug in the scoring.
  */
 import { describe, expect, it } from "vitest";
 import {
   BudgetGate, MODEL_ARMS, assertStratifiable, estimateCost, parseVerdict,
 } from "./llm.js";
+import { CONDITIONS } from "./prompts.js";
 
 describe("parseVerdict accepts what it should", () => {
   it("parses a clean verdict", () => {
@@ -80,11 +81,11 @@ describe("budget gate is a ceiling, not a warning", () => {
 describe("cost estimates", () => {
   it("prices all three arms for the real universe", () => {
     for (const arm of MODEL_ARMS) {
-      const e = estimateCost(arm, 3215);
+      const e = estimateCost(arm, 3215 * CONDITIONS.length);
       expect(e.usdBatched).toBeGreaterThan(0);
       expect(e.usdBatched).toBeLessThan(e.usdListPrice);
-      // Sanity: no arm should cost more than the project's stated $50 ceiling.
-      expect(e.usdListPrice).toBeLessThan(50);
+      // At list price, only the arm that ran fits under the $50 ceiling.
+      expect(e.usdListPrice < 50).toBe(arm.policy === "llm-flash-lite");
     }
   });
 

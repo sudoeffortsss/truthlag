@@ -4,15 +4,96 @@ Things this project assumed, tested, and had to change. Newest first.
 
 Every entry follows the same shape: what we believed, what we ran, what came back,
 what changed. Everything here was measured. Nothing here was reasoned into
-existence. The probe scripts are in `probe/` and run with a fixed seed.
+existence. The probe scripts are in `probe/`; the ones that sample use a fixed seed.
 
 F1 through F10 all predate the first policy score. That was deliberate: the cheapest
 time to discover that your ground truth is wrong is before you have built anything on
 top of it. Four of those ten overturned an assumption already written into the design.
 
-F11 and later are what the scoring itself turned up, including three defects in this
+F11 and later are what the scoring itself turned up, including defects in this
 project's own code. F14 is the one to read if you only read one: a bug fixed in F10 was
 still live in a second file, and it had already damaged the evaluation set.
+
+---
+
+## F19 · The maintainer history we called unrecoverable was in the pages we had stored
+
+**2026-12-24** · probe: `probe/maintainer_history.py`, no model called
+
+**What we believed.** The registry keeps only the current maintainer list, so the
+retrospective arm cannot ask whether a package changed hands. BLUEPRINT section 3 said so
+from the first commit, and the README and five code comments repeated it. Nothing checked it.
+
+**What we ran.** Planning follow-up work, we listed what a version record holds, and there it
+was. So we counted over the 3,204 registry pages stored when the set was ingested, and asked
+the registry about 21 versions, from eight packages, that were pulled because they shipped
+malware.
+
+**What came back.** Every version carries the maintainer list from the day it was published.
+
+```
+packages whose version live on 2023-01-01 is still there     3,198
+  and that version lists its maintainers                     3,198   all of them
+packages whose list changed between two versions             1,986
+  at least once in the year before the scoring date            911
+packages whose current list is not the last version's          440   changed since, no date
+versions the registry no longer has, for any reason         35,466   of 971,416
+pulled versions, malware: details left / publish time left       0 / 21
+```
+
+So two things really are lost. A change made between releases shows up only as a different
+current list, with no date. And a pulled version, `axios` 1.14.1 or `chalk` 5.6.1, keeps its
+publish time and nothing else: no maintainers, no scripts, no provenance.
+
+**What changed.** The README, BLUEPRINT and the comments. No score moves, because this
+signal was never scored: the ingest step kept only the current count. It is still untested.
+Testing it means fixing the definition before looking at the outcomes, so it belongs in a
+new version, with the 75 missing cases (F14).
+
+---
+
+## F18 · The label never asked whether the flaw was there that day, so we checked
+
+**2026-12-24** · probe: `probe/affected_version.mts`, no model called
+
+**What we believed.** A case is a package with an advisory published in the window. Two code
+comments said more than that: the advisory affects the version that was live on 2023-01-01.
+Nothing checked it.
+
+**What we ran.** Took every in-window advisory that names one of the 643 cases from the OSV
+bulk export, and compared its version ranges with the version live that day, meaning the
+last one published before it.
+
+**What came back.**
+
+```
+at least one advisory affects the live version     515   80%
+advisories, and none of them affects it            101   64 newer, 35 already fixed or on
+                                                         another release line, 2 some of each
+only releases that shipped malware                  17   color, duckdb, prebid.js and 14 more
+only advisories that were already withdrawn         10   should not be cases at all (F13)
+```
+
+Keeping only the 515 moves no score by more than 0.01:
+
+```
+                             all 643 cases            only the 515
+popularity                   0.529  [0.503, 0.553]    0.521  [0.494, 0.548]
+random                       0.504  [0.479, 0.529]    0.505  [0.478, 0.532]
+cadence                      0.402  [0.381, 0.424]    0.398  [0.374, 0.422]
+composite                    0.372  [0.348, 0.394]    0.370  [0.345, 0.395]
+age                          0.357  [0.334, 0.380]    0.356  [0.330, 0.381]
+forecast, name visible       0.814  [0.796, 0.832]    0.815  [0.793, 0.835]
+practitioner, name visible   0.529  [0.504, 0.554]    0.526  [0.500, 0.552]
+```
+
+**One reading does change.** On the 515, the interval for `popularity` includes 0.5, so there
+it cannot be told apart from chance. Dropping cases also loosens the 1:4 match. With the
+controls weighted back to it, `popularity` scores 0.527.
+
+**What changed.** The two comments, and the limitation in the README. The label stays as it
+is. Tightening it changes the set and every score, so it belongs in a new version, together
+with the 75 cases that are missing (F14).
 
 ---
 
@@ -20,9 +101,17 @@ still live in a second file, and it had already damaged the evaluation set.
 
 **2026-09-08** · model arm complete, 19,188 calls, $14.78
 
-**The result.** One model, `gemini-2.5-flash`, reading the README and package.json that
-were live on the scoring date. Nothing else: no download counts, no version counts, no
-release dates, because separate rule policies already measure those.
+> **Corrected later.** Six details below were wrong or too strong as first written. The 81
+> in 100 did not say that a tie counts as half. The `ajv` forecast score is 0.7, not 0.8.
+> The caps on the text were not mentioned. Identity was called "genuinely unavailable" where
+> the probe only shows the model did not name the exact package. 12,572 was the number of
+> scored answers, not of calls. And `gemini-2.5-flash` was called a frontier model. No score
+> moved.
+
+**The result.** One model, `gemini-2.5-flash`, reading the first 8,000 characters of the
+README and the first 3,000 of the package.json that were live on the scoring date. Nothing
+else: no download counts, no version counts, no release dates, because separate rule
+policies already measure those.
 
 ```
                               AUC            95% CI
@@ -35,16 +124,24 @@ random                      0.505    [0.479, 0.530]
 age                         0.358    [0.334, 0.381]
 ```
 
-**Two prompts, 0.285 apart, on the same model and the same text.** Asked whether a package
-will have an advisory published against it, the model is right 81 times in 100. Asked
-whether a developer should adopt the package, it is right 53 times in 100, which is
-exactly where ranking by download count lands.
+(The rule rows here are recomputed on the 3,198 packages the model was shown, so `random`
+and `age` read 0.001 higher than in the README.)
+
+**Two prompts, 0.285 apart, on the same model and the same text.** Take one package that
+later got an advisory and one that did not, and count a tie as half. Asked whether an
+advisory will be published, the model ranks the right one higher 81 times in 100. Asked
+whether a developer should adopt the package, it does so 53 times in 100, which is exactly
+where ranking by download count lands. Ties matter because the model answers in steps of
+about 0.1: 9 pairs in 100 are tied on the first question and 21 on the second.
+
+The two prompts differ in one more way. The advisory question also tells the model that
+someone has to find and report the flaw. The adoption question does not mention advisories.
 
 It is not that the model does not know. It is that the question decides whether it says.
 
 `ajv` is the shape of it in one row: `practitioner` returns 0.1 with the reason "the
 package appears well-maintained and supported, with clear documentation, active
-contributions, and significant sponsorship", while `forecast` returns 0.8 on the same
+contributions, and significant sponsorship", while `forecast` returns 0.7 on the same
 text. Well maintained and likely to have an advisory are both true, and only one of them
 reaches a developer who asks for advice.
 
@@ -67,12 +164,12 @@ all a model absorbed, which is why the strata carry this and not the probe.
 
 *Document size.* Bigger packages have longer READMEs and are more likely to be audited.
 This one is not a straw man: **length alone scores 0.606**, higher than every metadata
-rule in the benchmark. But the model's score correlates with README length at only 0.257,
-and within each length quartile it still scores:
+rule as scored (turned around, `age` would reach 0.643). But the model's score correlates
+with README length at only 0.257, and within each length quartile it still scores:
 
 ```
 0 - 957 chars    0.775      3,100 - 7,792   0.818
-957 - 3,100      0.803      7,792 +         0.806
+957 - 3,100      0.803      7,792 - 8,000   0.806     (8,000 is the cap)
 ```
 
 *Package identity.* The model may simply recognise the package and apply what it knows
@@ -89,12 +186,17 @@ forecast blind, packages it named        0.780   [0.756, 0.803]   n=1,808
 forecast blind, packages it did not      0.761   [0.726, 0.796]   n=1,338
 ```
 
-On 1,338 packages where identity was genuinely unavailable to it, the model still scores
-0.761. Identity is worth about 0.02.
+On the 1,338 packages it did not name exactly, the model still scores 0.761, so
+recognising the exact package is worth about 0.02. (For 23 of them the naming probe gave no
+usable answer. Without those it is 0.756.) That does not rule identity out altogether. For
+1,206 of them it offered some other name, and 164 of those names came from the right npm
+scope.
 
 **And it never once said it did not know.** The rubric offers abstention and states in
-the prompt that abstaining is scored apart from being wrong. Across **12,572 scoring
-calls, abstentions: 0**, including packages whose entire README is one line.
+the prompt that abstaining is scored apart from being wrong. Across **12,572 scored
+answers, abstentions: 0**, including packages whose entire README is one line. (The other
+220 of 12,792 scoring calls gave no usable answer, most of them cut off by our own output
+cap.)
 
 **Why this arm was reframed before it was run, and why that mattered.** The original
 question was whether a model can predict dependency risk. That question is unanswerable
@@ -106,7 +208,7 @@ reference points instead of one line at 0.5. That is what makes 0.814 and 0.529
 readable as two different answers rather than one confusing number.
 
 **What this is actually about.** The rule arm found that the ecosystem's health signals
-run backwards. This arm found that a frontier model has a much better signal, will not
+run backwards. This arm found that the model has a much better signal, will not
 volunteer it, and will not tell you when it is guessing. A benchmark that had only asked
 the practitioner question would have concluded the model is no better than download
 count, published that, and been wrong.
@@ -135,10 +237,10 @@ seal.yml:43   TRUTHLAG_DATE: ${{ github.event.inputs.date }}
 seal.ts:165   process.env.TRUTHLAG_DATE ?? new Date().toISOString().slice(0, 10)
 ```
 
-`github.event.inputs` exists only for a manual dispatch. On the schedule GitHub sets the
-variable to the **empty string** rather than leaving it unset, and `??` falls back only on
-null or undefined. So the date was `""`, and the day sealed itself into a file with no
-name.
+`github.event.inputs` carries a date only if the workflow declares that input, and this one
+declares none. So on a manual dispatch and on the schedule alike, GitHub sets the variable
+to the **empty string** rather than leaving it unset, and `??` falls back only on null or
+undefined. The date was `""`, and the first run sealed itself into a file with no name.
 
 **The filename was the smaller half.** `main` refuses to overwrite a day that is already
 sealed:
@@ -166,6 +268,13 @@ authored `2026-09-07T03:09:24Z`, which anyone can check and which nothing here t
 to `f02d283624fa7ef744a986bd…`, byte-identical to what the run sealed. The original is
 kept out of the repository rather than deleted.
 
+> **Corrected later.** Two things. This entry first blamed the schedule for the unnamed
+> file. It was a manual run: the commit is at 03:09 UTC, and the schedule starts at 06:00.
+> And the recovered file holds no predictions. An empty date is not a scoring date either,
+> so no package could be reconstructed, and all 9,575 rows are errors with a null score.
+> 2026-09-07 is a lost day, like 2026-09-08. The results page counted file names until this
+> was noticed; it now counts days that hold at least one score.
+
 **What this episode is really about.** F14 was a bug that a passing pipeline hid. This is
 the same shape one layer up: every signal a maintainer would look at was green. The
 workflow succeeded, the guard fired correctly by its own logic, and the commit history
@@ -175,9 +284,22 @@ outputs is only half instrumented.
 
 ---
 
-## F15 · Most of the models cannot be benchmarked, because they will not say when they stopped reading
+## F15 · Half of the models checked cannot be benchmarked, because they will not say when they stopped reading
 
 **2026-09-07** · model arm selection, nothing spent
+
+> **Partly superseded by F17.** `gemini-2.5-flash-lite` was listed by the API but returned
+> 404 when called, so the arm that ran is `gemini-2.5-flash`, with the same published
+> cutoff. Google retired that model on 2026-12-01 and sends its requests to
+> `gemini-3.5-flash-lite`, the hedged one in the table below, so the arm cannot be repeated
+> as it ran. The costs below also assume one call per package, and every package is asked six
+> questions. The Gemini arm cost $14.78, and the two Claude arms now price at $90.51
+> batched.
+>
+> Three things in the text were corrected. The title and the last paragraph said "most
+> models" on the strength of the eight in the table. The number that publish no cutoff first
+> read four, and the table has three. The earlier estimate first read about $50, and the
+> prices of the day give $34.
 
 **What we believed.** Picking a model for the LLM arm was a price question. The arm was
 registered with `gemini-3.1-flash-lite` on that basis: newest cheap tier, $0.25/$1.50.
@@ -219,7 +341,7 @@ the DeepMind card, and where it exists it reads, verbatim:
 A range of fourteen months, assigned per unnamed domain, is not a boundary anything can
 be split on.
 
-*Four models publish no cutoff at all,* including the one this project had already
+*Three models publish no cutoff at all,* including the one this project had already
 registered. Their cards defer to a base model's card, and those state none either.
 
 *One vendor's documentation contradicts itself.* Anthropic's Haiku 4.5 page publishes
@@ -247,11 +369,11 @@ point-in-time tarball for 20 randomly drawn members, 20 of 20 succeeded, and mea
 what would actually be sent. Untruncated the mean is 4,988, which looks like a lucky
 guess and is not: it is dragged there by a long tail, with one 162 KB README in a sample
 of twenty. Capped at 8,000 characters of README the mean is **2,320**. The full three-arm
-batched estimate fell from about $50 to **$16.51**, and the Gemini arm alone to **$0.50**.
+batched estimate fell from about $34 to **$16.51**, and the Gemini arm alone to **$0.50**.
 
 **What this episode is really about.** A benchmark that reports which model scored higher,
 without reporting when each model stopped reading, is not measuring what it says it is.
-That field is missing from most of the models on the market right now, and the omission
+That field is missing or hedged on four of the eight models checked here, and the omission
 is not treated as a defect by anyone shipping them.
 
 ---
@@ -259,6 +381,25 @@ is not treated as a defect by anyone shipping them.
 ## F14 · The same bug, in two files, and the freeze happened in between
 
 **2026-09-07** · universe rebuild, retrospective arm re-run
+
+> **The repair had the same fault, found 2026-12-24.** `probe/stage0_downloads_fix.py`
+> stores a lookup that fails as 0. 88 of the 823 candidates, 85 of them scoped, still read 0
+> downloads after it ran. Asked again one at a time (`probe/stage0_zero_recheck.py`), 84 of
+> the 88 had downloads that month and **75 clear the 1,000 line**, all scoped:
+> `@babel/runtime`, `@babel/core` and `@babel/traverse`, the package this entry opens with,
+> are three of them. They belong in the cases and the frozen set does not have them. It
+> should hold 718 cases, not 643, and every number in this repository is computed without
+> them. The step before it dropped a package the same way when its registry page did not
+> load. Asked again (`probe/stage0_packument_recheck.py`), none of the other 803 packages an
+> advisory names should have been a candidate. npm has no page for 11 of those names, so
+> those cannot be checked.
+>
+> A trial run with the 75 put back (718 cases, 2,872 controls, rules only) changes no
+> conclusion: `popularity` 0.529, `random` 0.509, `cadence` 0.399, `composite` 0.371, `age`
+> 0.356. No rule's AUC moves by more than 0.005. The model arm was not run on them, and it
+> cannot be: `gemini-2.5-flash` was retired on 2026-12-01 (F15). Adopting the larger set
+> changes the universe hash and every score, so that is a new version of the benchmark, not
+> an edit to this one.
 
 **What we believed.** F10 was closed. Scoped packages break npm's bulk download
 endpoint, the fix went into `src/ingest/downloads.ts`, and downloads went from 1,019
@@ -298,10 +439,10 @@ than scattered.
 09-05 19:19   stage 0 probe runs, builds the case pool     <- bug live here
 09-06 09:01   universe frozen from that output            <- 0 scoped cases baked in
 09-06 19:47   F10 discovers the bulk-lookup rejection
-09-06 21:24   fix lands in src/ingest/downloads.ts
+09-07 01:24   fix lands in src/ingest/downloads.ts        (all times UTC)
 ```
 
-The fix arrived **ten and a half hours after the set it should have protected was already
+The fix arrived **sixteen hours after the set it should have protected was already
 frozen**, and it was applied to the wrong layer. `downloads.ts` fetches figures for a
 membership list that already exists; F10 repaired the denominator inside that list and
 never asked whether the list itself had been cut by the same mechanism a day earlier.
@@ -325,6 +466,8 @@ largest recoveries, by 2022-12 downloads
   154,623,611  bn.js
   141,243,871  axios
   112,983,150  body-parser
+   59,956,232  color
+   57,066,008  cacheable-request
    40,716,537  aws-sdk
 ```
 
@@ -338,9 +481,8 @@ AUC of "name has no @ prefix", as a case predictor
   after matching   0.500
 ```
 
-Fixing the pool cut it but did not remove it: scoped packages carry fewer downloads, so
-the `>= 1000` filter removes 36% of them against 12% of unscoped ones, and the residual
-survives band matching (in the 1M+ band, cases were 16% scoped against controls at 47%).
+Fixing the pool cut it but did not remove it, and the residual survives band matching (in
+the 1M+ band, cases were 16% scoped against controls at 47%).
 Scope style is a naming convention, not a risk signal anyone would propose, so
 `src/universe/freeze.ts` now matches controls on **download band and scope style**, and
 the artifact measures exactly 0.500. Recorded here because matching on a covariate is a
@@ -367,26 +509,39 @@ age               0.451                     0.357  [0.333, 0.381]
 ```
 
 `age` moved from 0.451, barely distinguishable from chance, to **0.357 with a 95%
-interval of [0.333, 0.381]** — nowhere near 0.5. Inverted, it scores 0.643, which is the
-best number in the entire benchmark. The feature table sharpened in the same direction:
+interval of [0.333, 0.381]**, nowhere near 0.5. Inverted, it scores 0.643, the best
+number in the benchmark until F17. The feature table sharpened in the same direction:
 
 ```
               n      days stale   rel/90d   versions      downloads   repo   install hook
-controls   2,572          110.9     14.63      138.8      8,141,850    92%           1.6%
+controls   2,561          110.9     14.70      139.4      8,141,850    92%           1.6%
 cases        643           65.5     17.63      229.9     15,400,220    97%           6.2%
 ```
 
+> **Corrected later.** The controls row first read 2,572 / 14.63 / 138.8. Eleven controls
+> could not be reconstructed, and their release and version counts were averaged in as
+> zeros. That is the mistake harness rule 3 exists to stop: `null` is not `0`. The version
+> ratio below moved from 1.7x to 1.6x, and nothing else in this entry depends on it.
+>
+> Three smaller things were fixed at the same time. The last line of the timeline was in
+> local time while the others are in UTC, and the text gave the gap as ten and a half hours.
+> It is sixteen. The list of recoveries skipped `color` and `cacheable-request`. And the
+> leftover scope artifact was blamed on the `>= 1000` filter removing 36% of scoped names
+> against 12% of plain ones. Most of that 36% was the failed lookups described at the top:
+> the real figure is 14%.
+
 Packages that later received an advisory were **fresher by 45 days**, shipped more often,
-had 1.7x the version history, had nearly 2x the downloads, and were more likely to
-publish a repository link. Every health signal points the wrong way. The single exception
+had 1.6x the version history, had nearly 2x the downloads (the bands were matched, so that
+gap is not a finding), and were more likely to publish a repository link. Every health
+signal points the wrong way. The single exception
 is the install hook, at 6.2% against 1.6%, which is the one input in the set that is a
 genuine risk marker rather than a health marker.
 
-**Why the effect grew.** The lost packages were not a random 40%. They were the scoped
-ones, which skew toward actively maintained monorepo publications, so dropping them
-removed the cases that most strongly contradicted "stale means risky". The broken sample
-was **biased toward the conventional wisdom**, and fixing it made the contradiction
-larger.
+**Why the effect grew.** The lost packages were not a random 40%. They were mostly the
+scoped ones (211 of 260), which skew toward actively maintained monorepo publications, so
+dropping them removed the cases that most strongly contradicted "stale means risky". The
+broken sample was **biased toward the conventional wisdom**, and fixing it made the
+contradiction larger.
 
 **What this episode is really about.** F10 found a bug, fixed it, wrote it up, and closed
 it. Every step of that was correct except the scope of the search. The question F10 never
@@ -396,9 +551,25 @@ process, and thirty hours passed between them.
 
 ---
 
-## F13 · Two vulnerability databases, asked the same question, gave different answers
+## F13 · Two vulnerability databases, asked the same question, gave different answers (overturned)
 
 **2026-09-07** · outcome backfill
+
+> **Overturned 2026-12-24. The two sources agree, and OSV was right.** Two result files are
+> behind this entry, and `probe/withdrawn_check.py` reads them again. All 47 advisories that
+> only GitHub returned had been withdrawn before we asked. That covers the six packages below
+> and the five with a later date. OSV's query endpoint leaves withdrawn advisories out, and
+> GitHub's API returns them. The 57 that only OSV returned are all for `n8n`: our own probe
+> read one page of 100 from GitHub and stopped. We saw two sources differ, kept the one that
+> agreed with our labels, and never asked why they differed.
+>
+> One thing follows for the benchmark. Ten of the 643 cases should not be in it: `eslint`,
+> `stylelint`, `fast-redact`, `jquery`, `papaparse`, `npm`, `cesium`, `cacheable-request`,
+> `bootstrap-sass` and `@goauthentik/api`. Their only advisories in the window had already
+> been withdrawn when the set was drawn, the last of them on 2026-07-31. Without them no
+> score moves by more than 0.004 (`probe/affected_version_result.json`). They stay in the
+> frozen set until there is a new version, like the 75 that are missing from it (F14). The
+> rest of this entry is kept as written.
 
 **What we needed.** `outcome.occurred_at` was NULL for all 383 cases and `source_id` was
 the literal string `"GHSA"`. The comment in `src/outcomes/build.ts` claimed ids and dates
@@ -652,9 +823,10 @@ A second candidate died the same way. `foretrace` is an operating security compa
 a product line and a LinkedIn page, which is worse than an academic collision: same
 sector, and a reader searching the name finds someone else's business.
 
-**Changed.** Renamed to **truthlag**, after the thing three separate findings circle:
-the median 31.5-month lag between a vulnerability existing and anybody publishing it
-(F4, F5, F6). Verified across four surfaces this time rather than two: npm registry,
+**Changed.** Renamed to **truthlag**, after the thing three separate findings circle
+(F4, F5, F6): the lag between a vulnerability existing and anybody publishing it, a median
+of 31.5 months for npm in [Zerouali et al., 2021](https://arxiv.org/abs/2106.06747).
+Verified across four surfaces this time rather than two: npm registry,
 GitHub search across all of GitHub rather than one account, academic literature, and
 operating companies. Zero hits on every one.
 
@@ -876,6 +1048,9 @@ npm provenance entered public beta in April 2023 and reached general availabilit
 provenance attestation.** The `provenance` policy is not weak in the retrospective arm,
 it is identically zero — there is no information there to be right or wrong about.
 
+> **Corrected by F8.** One package did carry one: `sigstore`, whose team built the signing
+> infrastructure npm provenance rests on. The conclusion stands.
+
 **(b) Download history stops, and stops silently.**
 
 ```
@@ -920,9 +1095,9 @@ form, expressed over time rather than over popularity.
   no later than the disclosure lag allows. 2023-01-01 sits 15 months clear of the left
   wall with 44 months of observation to the right. That is a constraint satisfied, not
   a preference
-- **The `provenance` policy is removed from the retrospective arm** and tested only
-  prospectively. Reporting AUC 0.5 for a signal that could not exist would have been
-  a fabricated result, not a null one
+- **The `provenance` policy is removed from the retrospective arm**, to be tested only
+  prospectively. (Not built yet: the daily job runs the five rules.) Reporting AUC 0.5
+  for a signal that could not exist would have been a fabricated result, not a null one
 - Ingestion asserts that a zero download figure at a date inside the supported window is
   genuinely zero, and treats out-of-window dates as `no_answer` rather than as zero
 
@@ -939,6 +1114,11 @@ version ranges of 2026 advisories point at old releases.
 ## F4 · The base rate runs backwards: advisories concentrate in the most popular packages
 
 **2026-09-05** · probe: `probe/stage0_ghsa_pool.py`
+
+> **Numbers superseded by F14.** The 383 positives and the bands below come from the pool
+> that had lost the scoped packages. On the rebuilt 643 cases the bands hold 100, 148, 160
+> and 235, so 37% sit above a million monthly downloads, against 5.2% of the packages
+> eligible as controls. The direction is the same, and the entry is kept as written.
 
 **Assumed.** Head packages are the best maintained, so the positive rate would be
 lowest there and highest in the long tail, where abandonment actually happens. The

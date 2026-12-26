@@ -3,7 +3,7 @@
  *
  *   npx tsx src/policies/estimate.ts
  *
- * This command exists because the arms are built and unrun. Spending money is a decision
+ * This command exists because two of the arms are unrun. Spending money is a decision
  * with a number attached; the number belongs in front of whoever makes it, not buried in
  * a config file.
  */
@@ -15,7 +15,7 @@ import { CONDITIONS } from "./prompts.js";
 async function main(): Promise<void> {
   const members = await readUniverse();
   // Every package is asked every condition, so the billable unit is a call, not a
-  // package. Pricing per package understated this run five-fold.
+  // package. Pricing per package understated this run six-fold.
   const n = members.length * CONDITIONS.length;
 
   console.log(`truthlag estimate`);

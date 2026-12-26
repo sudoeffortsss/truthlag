@@ -1497,6 +1497,7 @@
   "recovered": 260,
   "recovered_scoped": 211,
   "lost": 0,
-  "fixed_in": "probe/stage0_ghsa_pool.py downloads_at_d(), which now queries scoped names singly, raises on an error body, and asserts every name returned a figure"
+  "fixed_in": "probe/stage0_ghsa_pool.py downloads_at_d(), which now queries scoped names singly, raises on an error body, and asserts every name returned a figure",
+  "still_missing": "75 scoped packages whose lookup failed and was stored as 0. See stage0_zero_recheck_result.json and FINDINGS.md F14."
  }
 }

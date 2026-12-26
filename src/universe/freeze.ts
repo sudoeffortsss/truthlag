@@ -1,16 +1,16 @@
 /**
  * Freezes the evaluation universe and writes it to disk with a content hash.
  *
- * This runs, and its output is committed, BEFORE any policy exists. That ordering is
- * the point: the public git timestamp shows the evaluation set was fixed before anyone
- * could see which packages a policy happens to score well. See BLUEPRINT.md section 4.
+ * The first set was frozen and committed before any policy existed. The current one was
+ * redrawn on 2026-09-07 and committed on 2026-09-08, after it had been scored (FINDINGS.md
+ * F14). See BLUEPRINT.md section 4.
  *
  * Design (BLUEPRINT.md section 4 box 1, and FINDINGS.md F4):
  *
  *   cases     packages hit by a GHSA published in-window, that were genuinely alive on
  *             the scoring date, established by probe 2. The count is read from the
  *             probe output rather than hardcoded: it was 383 until the scoped-package
- *             bulk-lookup bug in stage 0 was fixed, and is 643 after.
+ *             bulk-lookup bug in stage 0 was fixed, and is 643 after, still 75 short.
  *   controls  matched roughly 1:4 within download band, drawn from packages that were
  *             alive at the scoring date and were NOT hit by any in-window GHSA.
  *
@@ -52,9 +52,8 @@ type Scope = "scoped" | "plain";
  * cases against 54.8% scoped controls, so "name starts with @" alone scored AUC 0.774,
  * beating every policy under test. Fixing the stage-0 bulk-lookup bug brought cases to
  * 32.8% and cut that to 0.611, still above the best real policy (popularity, 0.529).
- * The residual is a genuine population difference (scoped packages carry fewer
- * downloads, so the >=1000 filter removes 36% of them against 12% of unscoped ones) and
- * it survives band matching: in the 1M+ band cases are 16% scoped and controls 47%.
+ * The residual survives band matching: in the 1M+ band cases are 16% scoped and controls
+ * 47%.
  * Matching on it removes the artifact rather than leaving every name-aware method to
  * collect it for free.
  */
@@ -281,7 +280,7 @@ export async function freeze(): Promise<void> {
     JSON.stringify(
       {
         universe_hash: hash,
-        frozen_at_utc_date: SCORING_DATE,
+        frozen_at_utc_date: new Date().toISOString().slice(0, 10),
         member_count: members.length,
         case_count: caseCount,
         control_count: controlCount,

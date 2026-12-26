@@ -2,8 +2,8 @@
  * The model arms: three registered, one run.
  *
  * Three tiers are registered so that "which model" becomes an axis the benchmark
- * measures rather than a decision someone has to defend: how much accuracy does four
- * times the price buy? Each arm carries its price and a verified training cutoff, so
+ * measures rather than a decision someone has to defend: how much accuracy does three
+ * to six times the price buy? Each arm carries its price and a verified cutoff, so
  * the estimator can price all three.
  *
  * Only the Gemini arm has been run: 19,188 calls for $14.78 (README, F15, F17). It is
@@ -11,7 +11,7 @@
  * arms price at $90.51 batched, over the $50 ceiling `BudgetGate` holds this project
  * to, so they stay unrun and have no client yet. Spending money is a decision with a
  * number attached, and a benchmark should not make it quietly on someone's behalf.
- * `truthlag estimate` prints the projected spend and exits.
+ * `npm run estimate` prints the projected spend and exits.
  *
  * Whenever an arm runs, the rules that make this a benchmark still apply:
  * unparseable output, timeouts and refusals become `no_answer` and stay in the
@@ -79,7 +79,8 @@ export const MODEL_ARMS: ModelArm[] = [
     cutoffEvidence:
       '"Latest update June 2025 / Knowledge cutoff January 2025", spec strip on ' +
       "https://ai.google.dev/gemini-api/docs/models/gemini-2.5-flash. Verified callable " +
-      "on 2026-09-07; the Flash-Lite and Pro of the same tier are listed but 404.",
+      "on 2026-09-07; the Flash-Lite and Pro of the same tier are listed but 404. Google " +
+      "retired this model on 2026-12-01 and routes its requests to gemini-3.5-flash-lite.",
     caseSplit: { preCutoff: 312, postCutoff: 331 },
   },
   {
@@ -143,16 +144,16 @@ export function assertStratifiable(arm: ModelArm): void {
 }
 
 /**
- * What a model is asked to judge. Deliberately the things metadata cannot see: the rule
- * policies already cover version counts and release timing, so asking a model to re-read
- * those would measure nothing new.
+ * Not used. This input and the prompt below are the first draft, kept for the record. What
+ * ran is in `prompts.ts` and `llm-input.ts`, and the model was shown the README and
+ * `package.json` only: no changelog, no install script files, no handover note.
  */
 export interface LlmInput {
   pkgName: string;
   readmeExcerpt: string;
   changelogExcerpt: string;
   installScripts: string[];
-  /** Present only in the prospective arm; the registry keeps no history (F5, F8). */
+  /** Never filled in either arm. */
   maintainerNote?: string;
 }
 

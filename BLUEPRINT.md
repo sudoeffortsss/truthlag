@@ -4,12 +4,40 @@
 
 This document is the requirements record. Every requirement below is derived from a
 publicly observable problem in the npm ecosystem, not from a guess about what would be
-fun to build. `FINDINGS.md` records the seven places where measurement corrected the
-design, four of which overturned something already written here.
+fun to build. `FINDINGS.md` records where measurement corrected the design.
 
-**Current state:** universe frozen at 3,215 packages
-(hash `e8c899ee68cef5daad5bef256f9ee650bb7cda838aa616cc6651c212a3bfbd97`).
-No policy has been written and no score computed.
+**It is the design, with some figures updated later, not a description of what exists.** For
+that, read the README. Where the two differ:
+
+- **Universe (§4).** 3,215 packages, 643 cases and 2,572 controls, hash `00ecc34b2137ea`,
+  redrawn on 2026-09-07 after F14, and still 75 cases short of the 718 that meet the rule.
+  The ~1,900 packages in §4 are the first draw.
+- **Controls (§4).** They come from the ecosyste.ms snapshot of 2022-11-09 (F7), not from a
+  crawl of the registry. They are matched on download band and name style (F14). Recent
+  activity is a filter, not a match.
+- **Pre-registration (§4).** It did not happen as described. The first commit already
+  contains the advisory pull the cases come from, and the current universe was committed on
+  2026-09-08, after it had been scored. What the history does show is that the first
+  universe was committed before any policy existed.
+- **Policies (§6).** `budget-triage` and `provenance` were not built, in either arm. The
+  model reads the README and `package.json` only, not changelogs, install script files or
+  handover notices.
+- **Model arms (§6, §8).** The Gemini arm has run, on `gemini-2.5-flash`: 19,188 calls,
+  $14.78. The two Claude arms price at $90.51 batched together, over the $50 ceiling, and
+  have no client yet. Google retired `gemini-2.5-flash` on 2026-12-01, so that arm cannot be
+  repeated as it ran. The model names and costs in those two sections are from before the
+  run.
+- **Harness (§7).** There is no `truthlag` command. The refusal is
+  `npm run report -- --no-report-unknowns`. `high_severity_miss_rate` and
+  `cost_per_correct` were not built, and `abstain_hit_rate` is computed but not printed.
+- **Prospective arm (§3, §9).** The daily job seals the five rules, and `popularity` gets no
+  score because the job fetches no download counts. It records how many maintainers each
+  package has, not who they are, and it does not yet check whether earlier predictions have
+  resolved.
+- **Deliverables (§10).** The results page has no sortable columns and no toggle, and the
+  dataset was not published, so the scores are not in this repository.
+- **Stack (§5, §12).** There are ten tables, not eight, and the model client calls the API
+  with `fetch`, not the Vercel AI SDK.
 
 ---
 
@@ -31,16 +59,17 @@ re-verify. Research killed it.
 | no demand language for the core mechanism | four independent search axes for `rescan` / `nightly` / `budget` phrasing returned nothing |
 | three of the intended signals already shipped | Dependabot's install-script and provenance alerts closed `completed` on 2026-02-13 |
 | cooldowns are already free and default | pnpm 11 defaults `minimumReleaseAge` to 1440 minutes; Yarn and Deno the same |
-| health scores are methodologically dead | R² of 9–12% predicting vulnerability counts, **and the sign is backwards** |
+| health scores are methodologically dead | R² of 9–12% predicting vulnerability counts, **and the sign is backwards** ([Zahan et al., 2022](https://arxiv.org/abs/2210.14884)) |
 | the market has been tried and declined | comparable indie products score zero publicly |
 
-But the same research exposed a gap nobody has filled: **everyone's signals are poor, and
-nobody has measured them.**
+But the same research exposed a gap: **everyone's signals are poor, and few people have
+measured them.**
 
 - scanner false positive rate: **92%**
 - malware detector decay over two years: 87.15% → **39.49%**
 - Dependabot compatibility score coverage: **3.4%**, `unknown` in 98.5% of cases
 - median npm vulnerability disclosure lag: **31.5 months**
+  ([Zerouali et al., 2021](https://arxiv.org/abs/2106.06747))
 
 A measuring instrument dodges every objection above. It does not need anyone to want it.
 Dependabot emits signals; it does not evaluate them. Health scores being methodologically
@@ -66,12 +95,15 @@ so "what did this package look like on 2023-01-01" is exactly reconstructible to
 | per-version provenance attestation | ✅ | `dist.attestations` |
 | daily download counts | ✅ | the downloads API keeps history |
 | license, repository, engines | ✅ per version | |
-| **maintainer list history** | ❌ **current value only** | the registry keeps no history |
+| maintainer list at each release | ✅ per version | dated by the release, not by the change (F19) |
+| **maintainer changes between releases** | ❌ current list only | never timestamped |
+| **versions that were pulled** | ❌ publish time only | the details go with the version |
 | **when deprecation happened** | ❌ current flag only | flagged, but never timestamped |
 
-**Maintainer change cannot be reconstructed, and it is one of the signals we would most
-want to test.** That is a hard boundary of the retrospective arm. It is reported, not
-hidden. The prospective arm (§9) begins accumulating it from 2026-09-05.
+**Maintainer change is one of the signals we would most want to test, and this section was
+wrong to rule it out.** It said the registry keeps no history. Every version keeps its own
+list, so the retrospective arm could ask. It has not asked yet (F19). The prospective arm
+(§9) begins counting maintainers on 2026-09-06.
 
 ### Choosing the scoring date: it is boxed in, not picked
 
@@ -99,10 +131,11 @@ outcomes still buried.
 **2023-01-01 satisfies all three.** It is a constraint solution, not a preference, and
 "why not a twenty year window" has a measured answer: the data for one does not exist.
 
-**Known cost of this choice.** npm provenance reached GA on 2023-09-26, after D, so **no
-package carried an attestation on the scoring date.** The `provenance` policy is
-therefore removed from the retrospective arm rather than reported as a 0.5 AUC that
-would look like a result and be an artefact. It is tested prospectively only.
+**Known cost of this choice.** npm provenance reached GA on 2023-09-26, after D, so **only
+one package in the set, `sigstore`, carried an attestation on the scoring date** (F8). The
+`provenance` policy is therefore removed from the retrospective arm rather than reported as
+a 0.5 AUC that would look like a result and be an artefact. It has not been built for the
+prospective arm.
 
 ---
 
@@ -156,7 +189,9 @@ in-window GHSA advisories                  4,334
 
      (this last step read 383 until 2026-09-07. The download lookup batched 128 names
       at a time and npm rejects any batch containing a scoped name outright, so every
-      scoped package and its batch-mates were silently dropped. See FINDINGS.md F14.)
+      scoped package and its batch-mates were silently dropped. 643 is 75 short: the
+      repair stored failed lookups as 0 downloads, so the right count is 718. See
+      FINDINGS.md F14.)
 
 controls: ~1,530, matched about 1:4 on download band and pre-D activity
 universe:  ~1,900 packages
@@ -218,8 +253,8 @@ Two schema-level invariants worth calling out:
 `cadence` · `composite` · `budget-triage`
 
 `provenance` is absent by necessity, not oversight: the feature postdates the scoring
-date, so there is nothing to measure retrospectively (F5). It runs in the prospective
-arm only.
+date, so there is nothing to measure retrospectively (F5). It has not been built for the
+prospective arm.
 
 On `budget-triage`, honestly: the original justification was "LLM calls are expensive, so
 triage is mandatory." Measurement showed the full LLM sweep costs about ten dollars, so
@@ -253,17 +288,18 @@ Three tiers turn model choice into a measured axis rather than a defended decisi
 ## 7. Harness
 
 **Rule 1 — anything unanswerable stays in the denominator.** Unreachable packages, 404
-advisories, unparseable model output: recorded as `no_answer`, never dropped. A CVSS 9.5
-advisory (`GHSA-2xp9-vwfh-vxw4`) currently 404s from both the GitHub and OSV APIs; a user
-reported "even our socket.dev scans returned nothing." Excluding records like that is how
-a headline number becomes false.
+advisories, unparseable model output: recorded as `no_answer`, never dropped. On 2026-09-05 a
+CVSS 9.5 advisory (`GHSA-2xp9-vwfh-vxw4`) returned 404 from both the GitHub and OSV APIs; a
+user reported "even our socket.dev scans returned nothing." It was published three days
+later. Excluding records like that is how a headline number becomes false. (The harness
+records failed fetches and failed answers. It has no record of an advisory that is missing.)
 
 **Rule 2 — abstention is scored apart from error.** Report the abstention rate and how
 often abstaining was correct.
 
 **Rule 3 — the headline refuses to compute without rules 1 and 2.** `truthlag score` exits
-with an error rather than print a number it cannot support. This is demonstrable: comment
-out the reporting and watch it refuse.
+with an error rather than print a number it cannot support. Try it with
+`npm run report -- --no-report-unknowns`.
 
 > Rule 3 is not our idea. Andrew Nesbitt of ecosyste.ms said it better: treating a missing
 > signal as a low score is the most serious available error, because rendered out, `null`
@@ -320,8 +356,9 @@ The prospective arm has no such problem. A daily GitHub Action snapshots current
 runs every policy, writes `predictions/YYYY-MM-DD.jsonl`, commits, and checks whether
 earlier predictions have resolved.
 
-**The git history is a public, timestamped, tamper-evident ledger.** Anyone can verify
-the prediction preceded the outcome.
+**The git history is public, and GitHub recorded its own run for every daily seal within
+seconds of the commit,** so the dates do not rest on git alone. Anyone can verify the
+prediction preceded the outcome.
 
 Public repositories get unlimited free standard runners, so this costs nothing. Two
 caveats: scheduled workflows on public repos are silently disabled after 60 days of
@@ -332,8 +369,8 @@ disclosure. Its near-term value is that it is running, that N days of prediction
 sealed, and that the design demonstrates the overfitting problem is understood. Saying so
 plainly is the point.
 
-Side benefit: recording the maintainer list daily begins accumulating the one signal the
-retrospective arm cannot reach.
+Side benefit: counting maintainers daily puts a date on changes made between releases, which
+the registry does not.
 
 ---
 
@@ -396,13 +433,13 @@ are findings; then wider only if the result is genuinely surprising and defensib
 | 10 | results page and CLI | ✅ |
 | 11 | prospective arm | ✅ running daily |
 
-**The model arms are built and left unrun on purpose.** The interface, the cost gate, and
-the dry-run estimator all exist and are tested; what has not happened is a paid
-execution. `truthlag estimate` prints the projected spend for each arm and exits without
+**The two Claude arms are left unrun on purpose.** The interface, the cost gate, and the
+dry-run estimator all exist and are tested; only the Gemini arm has had a paid run.
+`npm run estimate` prints the projected spend for each arm and exits without
 calling anything. Running them is a decision with a dollar figure attached, and the
 project should not make that decision quietly on someone's behalf.
 
-Everything reported so far cost nothing to produce.
+The rule results cost nothing to produce.
 
 Stack: TypeScript throughout, Node 22+, PGlite, plain SQL migrations, Vercel AI SDK for
 multi-provider access, vitest.

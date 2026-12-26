@@ -4,8 +4,10 @@
  * Three outcome kinds, deliberately kept apart rather than collapsed into one label,
  * because they have very different evidential strength:
  *
- *   advisory    strong. A GHSA published in-window affecting the version that was live
- *               on the scoring date. `MAL-*` is excluded: those are packages an attacker
+ *   advisory    strong. A GHSA published in-window that names the package. The label does
+ *               not ask whether it affects the version live on the scoring date (F18), or
+ *               whether it had already been withdrawn (F13).
+ *               `MAL-*` is excluded: those are packages an attacker
  *               published to be malicious, a different phenomenon at thirty times the
  *               volume, and mostly not in existence on the scoring date (FINDINGS.md F3).
  *
@@ -59,12 +61,11 @@ export interface OutcomeStats {
  * Dates now come from `probe/ghsa_affected_all_result.json`, paginated from the GitHub
  * Advisory API by `probe/ghsa_affected_all.py`. That source found 4,334 in-window
  * advisories, matching stage 0's independent count from the OSV bulk export exactly.
- * It is preferred over OSV's /v1/query endpoint, which was measured against it and
- * disagreed: OSV returned nothing at all for six packages that do have in-window
- * advisories (eslint, fast-redact, jquery, npm, papaparse, stylelint), and named a
- * later first advisory for five more, worst of them nx at 2026-07-31 against a true
- * 2025-09-25. Cases are the intersection with the universe's own case list, so cases
- * and outcomes cannot disagree about who was hit.
+ * It was preferred over OSV's /v1/query endpoint because OSV returned nothing for six case
+ * packages. That was a misreading: OSV leaves out withdrawn advisories and this list
+ * keeps them. Ten cases should not be there, because their only advisories had already
+ * been withdrawn when the set was drawn (F13). Cases are the intersection with the
+ * universe's own case list, so cases and outcomes cannot disagree about who was hit.
  */
 async function ghsaByPackage(): Promise<Map<string, { id: string; published: string }>> {
   const [poolRaw, affectedRaw] = await Promise.all([

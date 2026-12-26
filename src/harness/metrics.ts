@@ -278,7 +278,8 @@ export function computeMetrics(
   const topDecile = { length: topDecileSize };
   const boundaryScore = ordered[Math.min(ordered.length - 1, idx - 1)]!.score;
 
-  const declined = rows.filter((r) => r.abstain || r.score === null);
+  // Abstentions only. Rows that failed are not a choice the policy made (rule 2).
+  const declined = rows.filter((r) => r.abstain);
   const abstainHitRate =
     declined.length === 0
       ? null

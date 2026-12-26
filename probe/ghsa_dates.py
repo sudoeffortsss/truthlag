@@ -6,6 +6,10 @@ came back with zero in-window GHSA advisories from OSV while the GitHub Advisory
 returns one for each. Since stratification keys on the EARLIEST in-window advisory per
 package, a source that drops advisories does not merely lose packages, it shifts dates.
 Both sources are recorded here so the disagreement is measured rather than assumed away.
+
+Overturned 2026-12-24 (FINDINGS.md F13). OSV did not under-report: the advisories it left
+out had been withdrawn. And this script reads one page of 100 per package, so it cut `n8n`
+short. Left as it ran. See withdrawn_check.py.
 """
 import json, os, subprocess, sys, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor

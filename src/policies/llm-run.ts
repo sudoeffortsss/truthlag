@@ -49,8 +49,8 @@ async function main(): Promise<void> {
     );
     const texts = rows.rows.map((r) => r.payload);
 
-    // Harness rule 1 starts here, not at scoring: a member with no text is a member
-    // that will be scored as unanswerable, not one quietly dropped from the run.
+    // A member with no text gets no row here, so it is up to whatever reports the arm to
+    // count it as unanswerable (harness rule 1). src/report/leaderboard.ts does.
     const have = new Set(texts.map((t) => t.pkg_name));
     const missing = names.filter((n) => !have.has(n));
 

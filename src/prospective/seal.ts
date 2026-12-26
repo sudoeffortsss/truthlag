@@ -15,13 +15,13 @@
  * Two honest notes that belong here rather than in a footnote:
  *
  *   - This will not produce a meaningful result for a long time. The base rate is low
- *     and disclosure is slow (a median of 31.5 months, F5). Its near-term value is that
+ *     and disclosure is slow (median 31.5 months, arXiv 2106.06747). Its near-term value is that
  *     it is running and that the design shows the overfitting problem is understood.
  *
- *   - It quietly repairs the retrospective arm's worst gap. The registry keeps no
- *     history of maintainer lists, so "did the maintainer change" cannot be tested
- *     backwards (BLUEPRINT.md section 3). Recording the list daily starts accumulating
- *     exactly that, from today forward.
+ *   - It dates something the registry does not. Each version keeps the maintainer list
+ *     from its publish day, but a change between releases carries no date (FINDINGS.md
+ *     F19). Recording the maintainer count daily shows someone joining or leaving from
+ *     today forward, though not a swap.
  */
 
 import { createHash } from "node:crypto";
@@ -163,10 +163,10 @@ export async function seal(today: string): Promise<{ file: string; rows: number;
  * The date this run seals, from the environment or the clock, and never from neither.
  *
  * Extracted and exported so it can be tested, because it is the thing that broke. The
- * workflow sets TRUTHLAG_DATE from `github.event.inputs.date`, which exists only for a
- * manual dispatch. On the schedule GitHub sets the variable to the empty string rather
- * than leaving it unset, `??` does not fall back on "", and the run sealed itself to
- * `predictions/.jsonl` with an empty `predicted_on`.
+ * workflow sets TRUTHLAG_DATE from an input it never declares, so on every run, manual or
+ * scheduled, GitHub sets the variable to the empty string rather than leaving it unset.
+ * `??` does not fall back on "", and the first run sealed itself to `predictions/.jsonl`
+ * with an empty `predicted_on`.
  *
  * The damage was not one bad filename. `main` refuses to overwrite a day that is already
  * sealed, so once `.jsonl` existed every later scheduled run found it, reported "already
@@ -191,10 +191,10 @@ async function main(): Promise<void> {
   // this file contains no hidden clock.
   //
   // Trimmed and length-checked rather than passed straight to `??`, because the workflow
-  // sets TRUTHLAG_DATE from `github.event.inputs.date`, which exists only for a manual
-  // dispatch. On the schedule GitHub sets the variable to the empty string rather than
-  // leaving it unset, `??` does not fall back on "", and the run sealed itself to
-  // `predictions/.jsonl` with an empty `predicted_on`.
+  // sets TRUTHLAG_DATE from an input it never declares. On every run, manual or scheduled,
+  // GitHub sets the variable to the empty string rather than leaving it unset, `??` does
+  // not fall back on "", and the first run sealed itself to `predictions/.jsonl` with an
+  // empty `predicted_on`.
   //
   // The damage was not one bad filename. The guard below refuses to overwrite a day that
   // is already sealed, so once `.jsonl` existed every later scheduled run found it,
@@ -214,7 +214,7 @@ async function main(): Promise<void> {
   console.log(`  sealed ${rows} predictions`);
   console.log(`  seal   ${sealHash.slice(0, 32)}...`);
   console.log(`  wrote  ${file.replace(ROOT + "/", "")}`);
-  console.log(`  days sealed so far: ${existing.filter((f) => f.endsWith(".jsonl")).length + 1}`);
+  console.log(`  files in the ledger so far: ${existing.filter((f) => f.endsWith(".jsonl")).length + 1}`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

@@ -1,0 +1,2778 @@
+{
+ "read_on": "2026-12-24",
+ "source": "https://osv-vulnerabilities.storage.googleapis.com/npm/all.zip",
+ "cases": 643,
+ "affects_live_version": 515,
+ "advisories_but_none_affects_it": {
+  "introduced_later": 64,
+  "already_fixed_or_another_line": 35,
+  "mixed": 2
+ },
+ "only_releases_that_shipped_malware": 17,
+ "only_withdrawn_advisories": 10,
+ "scores": {
+  "age": {
+   "all": {
+    "cases": 643,
+    "auc": 0.3572,
+    "lo": 0.3337,
+    "hi": 0.3803
+   },
+   "affects_live_version": {
+    "cases": 515,
+    "auc": 0.3556,
+    "lo": 0.3303,
+    "hi": 0.3809
+   },
+   "affects_live_version_rematched_auc": 0.3553,
+   "without_withdrawn": {
+    "cases": 633,
+    "auc": 0.3575,
+    "lo": 0.3343,
+    "hi": 0.3817
+   }
+  },
+  "cadence": {
+   "all": {
+    "cases": 641,
+    "auc": 0.4025,
+    "lo": 0.3806,
+    "hi": 0.4245
+   },
+   "affects_live_version": {
+    "cases": 514,
+    "auc": 0.3981,
+    "lo": 0.3737,
+    "hi": 0.4216
+   },
+   "affects_live_version_rematched_auc": 0.3979,
+   "without_withdrawn": {
+    "cases": 631,
+    "auc": 0.4024,
+    "lo": 0.3816,
+    "hi": 0.4252
+   }
+  },
+  "composite": {
+   "all": {
+    "cases": 643,
+    "auc": 0.3717,
+    "lo": 0.348,
+    "hi": 0.3938
+   },
+   "affects_live_version": {
+    "cases": 515,
+    "auc": 0.3697,
+    "lo": 0.3447,
+    "hi": 0.395
+   },
+   "affects_live_version_rematched_auc": 0.3689,
+   "without_withdrawn": {
+    "cases": 633,
+    "auc": 0.3726,
+    "lo": 0.3489,
+    "hi": 0.3952
+   }
+  },
+  "llm-flash-lite:forecast-blind": {
+   "all": {
+    "cases": 624,
+    "auc": 0.7811,
+    "lo": 0.7611,
+    "hi": 0.8012
+   },
+   "affects_live_version": {
+    "cases": 498,
+    "auc": 0.7829,
+    "lo": 0.7609,
+    "hi": 0.8026
+   },
+   "affects_live_version_rematched_auc": 0.7826,
+   "without_withdrawn": {
+    "cases": 614,
+    "auc": 0.7816,
+    "lo": 0.7619,
+    "hi": 0.8009
+   }
+  },
+  "llm-flash-lite:forecast-named": {
+   "all": {
+    "cases": 626,
+    "auc": 0.8141,
+    "lo": 0.7958,
+    "hi": 0.8316
+   },
+   "affects_live_version": {
+    "cases": 501,
+    "auc": 0.8147,
+    "lo": 0.7935,
+    "hi": 0.8346
+   },
+   "affects_live_version_rematched_auc": 0.8145,
+   "without_withdrawn": {
+    "cases": 616,
+    "auc": 0.8141,
+    "lo": 0.7955,
+    "hi": 0.833
+   }
+  },
+  "llm-flash-lite:practitioner-blind": {
+   "all": {
+    "cases": 619,
+    "auc": 0.5389,
+    "lo": 0.5141,
+    "hi": 0.5643
+   },
+   "affects_live_version": {
+    "cases": 495,
+    "auc": 0.538,
+    "lo": 0.5089,
+    "hi": 0.5655
+   },
+   "affects_live_version_rematched_auc": 0.5377,
+   "without_withdrawn": {
+    "cases": 609,
+    "auc": 0.5397,
+    "lo": 0.5143,
+    "hi": 0.5656
+   }
+  },
+  "llm-flash-lite:practitioner-named": {
+   "all": {
+    "cases": 633,
+    "auc": 0.5287,
+    "lo": 0.5037,
+    "hi": 0.5537
+   },
+   "affects_live_version": {
+    "cases": 507,
+    "auc": 0.5264,
+    "lo": 0.5001,
+    "hi": 0.5521
+   },
+   "affects_live_version_rematched_auc": 0.5251,
+   "without_withdrawn": {
+    "cases": 623,
+    "auc": 0.5305,
+    "lo": 0.5068,
+    "hi": 0.5561
+   }
+  },
+  "popularity": {
+   "all": {
+    "cases": 641,
+    "auc": 0.5289,
+    "lo": 0.5026,
+    "hi": 0.5528
+   },
+   "affects_live_version": {
+    "cases": 514,
+    "auc": 0.5212,
+    "lo": 0.4942,
+    "hi": 0.5483
+   },
+   "affects_live_version_rematched_auc": 0.527,
+   "without_withdrawn": {
+    "cases": 631,
+    "auc": 0.5251,
+    "lo": 0.4996,
+    "hi": 0.5501
+   }
+  },
+  "random": {
+   "all": {
+    "cases": 643,
+    "auc": 0.5044,
+    "lo": 0.4789,
+    "hi": 0.529
+   },
+   "affects_live_version": {
+    "cases": 515,
+    "auc": 0.5053,
+    "lo": 0.4783,
+    "hi": 0.5318
+   },
+   "affects_live_version_rematched_auc": 0.505,
+   "without_withdrawn": {
+    "cases": 633,
+    "auc": 0.5033,
+    "lo": 0.4789,
+    "hi": 0.5284
+   }
+  }
+ },
+ "packages": {
+  "@actions/artifact": {
+   "live": "1.1.0",
+   "class": "introduced later"
+  },
+  "@actual-app/web": {
+   "live": "22.12.3",
+   "class": "affects the live version"
+  },
+  "@adobe/css-tools": {
+   "live": "4.0.1",
+   "class": "affects the live version"
+  },
+  "@adonisjs/bodyparser": {
+   "live": "8.1.7",
+   "class": "affects the live version"
+  },
+  "@adonisjs/core": {
+   "live": "5.9.0",
+   "class": "affects the live version"
+  },
+  "@adonisjs/http-server": {
+   "live": "6.2.0-0",
+   "class": "affects the live version"
+  },
+  "@adonisjs/lucid": {
+   "live": "18.3.0",
+   "class": "affects the live version"
+  },
+  "@ag-grid-enterprise/charts": {
+   "live": "28.2.1",
+   "class": "affects the live version"
+  },
+  "@angular/common": {
+   "live": "15.1.0-next.3",
+   "class": "affects the live version"
+  },
+  "@angular/compiler": {
+   "live": "15.1.0-next.3",
+   "class": "affects the live version"
+  },
+  "@angular/core": {
+   "live": "15.1.0-next.3",
+   "class": "affects the live version"
+  },
+  "@angular/platform-server": {
+   "live": "15.1.0-next.3",
+   "class": "affects the live version"
+  },
+  "@angular/service-worker": {
+   "live": "15.1.0-next.3",
+   "class": "affects the live version"
+  },
+  "@antfu/utils": {
+   "live": "0.7.2",
+   "class": "affects the live version"
+  },
+  "@apidevtools/json-schema-ref-parser": {
+   "live": "9.1.0",
+   "class": "introduced later"
+  },
+  "@apollo/composition": {
+   "live": "2.3.0-alpha.0",
+   "class": "affects the live version"
+  },
+  "@apollo/explorer": {
+   "live": "2.0.2",
+   "class": "affects the live version"
+  },
+  "@apollo/federation-internals": {
+   "live": "2.3.0-alpha.0",
+   "class": "affects the live version"
+  },
+  "@apollo/gateway": {
+   "live": "2.3.0-alpha.0",
+   "class": "affects the live version"
+  },
+  "@apollo/query-planner": {
+   "live": "2.3.0-alpha.0",
+   "class": "affects the live version"
+  },
+  "@apollo/sandbox": {
+   "live": "1.0.3",
+   "class": "affects the live version"
+  },
+  "@apollo/server": {
+   "live": "4.3.0",
+   "class": "affects the live version"
+  },
+  "@appium/support": {
+   "live": "3.0.1",
+   "class": "affects the live version"
+  },
+  "@astrojs/cloudflare": {
+   "live": "5.0.0",
+   "class": "affects the live version"
+  },
+  "@astrojs/netlify": {
+   "live": "1.3.0",
+   "class": "affects the live version"
+  },
+  "@astrojs/node": {
+   "live": "4.0.0",
+   "class": "affects the live version"
+  },
+  "@astrojs/rss": {
+   "live": "2.0.0",
+   "class": "affects the live version"
+  },
+  "@astrojs/vercel": {
+   "live": "2.4.0",
+   "class": "affects the live version"
+  },
+  "@backstage/catalog-model": {
+   "live": "0.0.0-nightly-20221231022132",
+   "class": "affects the live version"
+  },
+  "@backstage/cli-common": {
+   "live": "0.1.11",
+   "class": "affects the live version"
+  },
+  "@backstage/core-components": {
+   "live": "0.0.0-nightly-20221231022132",
+   "class": "affects the live version"
+  },
+  "@backstage/integration": {
+   "live": "0.0.0-nightly-20221231022132",
+   "class": "affects the live version"
+  },
+  "@backstage/plugin-app-backend": {
+   "live": "0.0.0-nightly-20221231022132",
+   "class": "affects the live version"
+  },
+  "@backstage/plugin-auth-backend": {
+   "live": "0.0.0-nightly-20221231022132",
+   "class": "affects the live version"
+  },
+  "@backstage/plugin-catalog-backend": {
+   "live": "0.0.0-nightly-20221231022132",
+   "class": "affects the live version"
+  },
+  "@backstage/plugin-permission-backend": {
+   "live": "0.0.0-nightly-20221231022132",
+   "class": "affects the live version"
+  },
+  "@backstage/plugin-scaffolder-backend": {
+   "live": "0.0.0-nightly-20221231022132",
+   "class": "affects the live version"
+  },
+  "@backstage/plugin-techdocs-node": {
+   "live": "0.0.0-nightly-20221231022132",
+   "class": "affects the live version"
+  },
+  "@budibase/backend-core": {
+   "live": "2.2.10-alpha.12",
+   "class": "affects the live version"
+  },
+  "@budibase/server": {
+   "live": "2.2.10-alpha.12",
+   "class": "affects the live version"
+  },
+  "@budibase/worker": {
+   "live": "2.2.10-alpha.12",
+   "class": "affects the live version"
+  },
+  "@capgo/cli": {
+   "live": "2.3.23",
+   "class": "affects the live version"
+  },
+  "@casl/ability": {
+   "live": "6.3.3",
+   "class": "affects the live version"
+  },
+  "@ckeditor/ckeditor5-clipboard": {
+   "live": "35.4.0",
+   "class": "introduced later"
+  },
+  "@ckeditor/ckeditor5-html-support": {
+   "live": "35.4.0",
+   "class": "affects the live version"
+  },
+  "@ckeditor/ckeditor5-real-time-collaboration": {
+   "live": "35.4.0",
+   "class": "introduced later"
+  },
+  "@clerk/backend": {
+   "live": "0.3.2",
+   "class": "introduced later"
+  },
+  "@clerk/clerk-js": {
+   "live": "4.22.2-staging.0",
+   "class": "affects the live version"
+  },
+  "@clerk/clerk-react": {
+   "live": "4.7.1-staging.0",
+   "class": "introduced later"
+  },
+  "@clerk/nextjs": {
+   "live": "4.6.16-staging.0",
+   "class": "introduced later"
+  },
+  "@clerk/remix": {
+   "live": "1.4.9-staging.0",
+   "class": "introduced later"
+  },
+  "@coinbase/wallet-sdk": {
+   "live": "3.6.3",
+   "class": "introduced later"
+  },
+  "@conform-to/dom": {
+   "live": "0.4.1",
+   "class": "affects the live version"
+  },
+  "@conform-to/zod": {
+   "live": "0.4.1",
+   "class": "affects the live version"
+  },
+  "@cyclonedx/cyclonedx-library": {
+   "live": "1.9.2",
+   "class": "introduced later"
+  },
+  "@cyclonedx/cyclonedx-npm": {
+   "live": "1.7.2",
+   "class": "introduced later"
+  },
+  "@cyntler/react-doc-viewer": {
+   "live": "1.10.3",
+   "class": "affects the live version"
+  },
+  "@dfinity/auth-client": {
+   "live": "0.15.1",
+   "class": "introduced later"
+  },
+  "@dfinity/identity": {
+   "live": "0.15.1",
+   "class": "introduced later"
+  },
+  "@digitalbazaar/zcap": {
+   "live": "9.0.0",
+   "class": "affects the live version"
+  },
+  "@digitalocean/do-markdownit": {
+   "live": "1.3.3",
+   "class": "affects the live version"
+  },
+  "@directus/app": {
+   "live": "9.22.1",
+   "class": "affects the live version"
+  },
+  "@directus/storage-driver-s3": {
+   "live": "9.22.1",
+   "class": "affects the live version"
+  },
+  "@discordjs/opus": {
+   "live": "0.9.0",
+   "class": "affects the live version"
+  },
+  "@duckdb/duckdb-wasm": {
+   "live": "1.20.0",
+   "class": "only releases that shipped malware"
+  },
+  "@editorjs/editorjs": {
+   "live": "2.26.4",
+   "class": "already fixed, or on another release line"
+  },
+  "@ensdomains/ens-contracts": {
+   "live": "0.0.15",
+   "class": "affects the live version"
+  },
+  "@escape.tech/graphql-armor-cost-limit": {
+   "live": "1.6.0",
+   "class": "affects the live version"
+  },
+  "@excalidraw/excalidraw": {
+   "live": "0.13.0-4d26993",
+   "class": "affects the live version"
+  },
+  "@fastify/accepts-serializer": {
+   "live": "5.2.0",
+   "class": "affects the live version"
+  },
+  "@fastify/csrf-protection": {
+   "live": "6.1.0",
+   "class": "affects the live version"
+  },
+  "@fastify/express": {
+   "live": "2.3.0",
+   "class": "affects the live version"
+  },
+  "@fastify/http-proxy": {
+   "live": "8.4.0",
+   "class": "affects the live version"
+  },
+  "@fastify/middie": {
+   "live": "8.1.0",
+   "class": "affects the live version"
+  },
+  "@fastify/multipart": {
+   "live": "7.3.0",
+   "class": "affects the live version"
+  },
+  "@fastify/reply-from": {
+   "live": "8.3.1",
+   "class": "affects the live version"
+  },
+  "@fastify/secure-session": {
+   "live": "5.3.0",
+   "class": "affects the live version"
+  },
+  "@fastify/session": {
+   "live": "10.1.0",
+   "class": "affects the live version"
+  },
+  "@fastify/static": {
+   "live": "6.6.0",
+   "class": "affects the live version"
+  },
+  "@feathersjs/authentication-oauth": {
+   "live": "5.0.0-pre.34",
+   "class": "affects the live version"
+  },
+  "@feathersjs/commons": {
+   "live": "5.0.0-pre.34",
+   "class": "affects the live version"
+  },
+  "@feathersjs/socketio": {
+   "live": "5.0.0-pre.34",
+   "class": "already fixed, or on another release line"
+  },
+  "@goauthentik/api": {
+   "live": "2022.12.1-1672406809",
+   "class": "only withdrawn advisories"
+  },
+  "@google-cloud/firestore": {
+   "live": "6.4.1",
+   "class": "already fixed, or on another release line"
+  },
+  "@google/clasp": {
+   "live": "2.4.2",
+   "class": "affects the live version"
+  },
+  "@graphql-mesh/cli": {
+   "live": "0.82.10-alpha-20221231192003-16d3d7933",
+   "class": "affects the live version"
+  },
+  "@graphql-mesh/http": {
+   "live": "0.3.7",
+   "class": "affects the live version"
+  },
+  "@graphql-mesh/runtime": {
+   "live": "0.46.5-alpha-20221228135358-cdf1836d6",
+   "class": "introduced later"
+  },
+  "@grpc/grpc-js": {
+   "live": "1.8.0",
+   "class": "affects the live version"
+  },
+  "@hapi/content": {
+   "live": "6.0.0",
+   "class": "affects the live version"
+  },
+  "@hapi/inert": {
+   "live": "7.0.0",
+   "class": "affects the live version"
+  },
+  "@hapi/wreck": {
+   "live": "18.0.0",
+   "class": "affects the live version"
+  },
+  "@hotwired/turbo": {
+   "live": "7.2.4",
+   "class": "affects the live version"
+  },
+  "@intlify/core": {
+   "live": "9.3.0-beta.12-8236c33",
+   "class": "affects the live version"
+  },
+  "@intlify/shared": {
+   "live": "9.3.0-beta.12-8236c33",
+   "class": "introduced later"
+  },
+  "@jupyterlab/git": {
+   "live": "0.41.0",
+   "class": "affects the live version"
+  },
+  "@keycloak/keycloak-admin-client": {
+   "live": "20.0.2",
+   "class": "affects the live version"
+  },
+  "@keystone-6/auth": {
+   "live": "6.0.0",
+   "class": "affects the live version"
+  },
+  "@keystone-6/core": {
+   "live": "4.0.1",
+   "class": "affects the live version"
+  },
+  "@koa/cors": {
+   "live": "4.0.0",
+   "class": "affects the live version"
+  },
+  "@koa/router": {
+   "live": "12.0.0",
+   "class": "introduced later"
+  },
+  "@lumieducation/h5p-server": {
+   "live": "9.2.0",
+   "class": "affects the live version"
+  },
+  "@marp-team/marp-core": {
+   "live": "3.4.1",
+   "class": "affects the live version"
+  },
+  "@mattkrick/sanitize-svg": {
+   "live": "0.4.0",
+   "class": "already fixed, or on another release line"
+  },
+  "@medplum/core": {
+   "live": "1.0.5",
+   "class": "affects the live version"
+  },
+  "@messageformat/runtime": {
+   "live": "3.0.1",
+   "class": "affects the live version"
+  },
+  "@metamask/sdk": {
+   "live": "0.1.0",
+   "class": "only releases that shipped malware"
+  },
+  "@metamask/sdk-communication-layer": {
+   "live": "0.1.0",
+   "class": "only releases that shipped malware"
+  },
+  "@mikro-orm/knex": {
+   "live": "5.6.4-dev.1",
+   "class": "affects the live version"
+  },
+  "@mockoon/cli": {
+   "live": "2.2.1",
+   "class": "affects the live version"
+  },
+  "@mockoon/commons-server": {
+   "live": "3.2.1",
+   "class": "affects the live version"
+  },
+  "@mozilla/readability": {
+   "live": "0.4.2",
+   "class": "affects the live version"
+  },
+  "@napi-rs/image": {
+   "live": "1.4.2",
+   "class": "affects the live version"
+  },
+  "@nestjs/common": {
+   "live": "9.2.1",
+   "class": "affects the live version"
+  },
+  "@nestjs/core": {
+   "live": "9.2.1",
+   "class": "affects the live version"
+  },
+  "@nestjs/platform-fastify": {
+   "live": "9.2.1",
+   "class": "affects the live version"
+  },
+  "@nevware21/ts-utils": {
+   "live": "0.6.0",
+   "class": "affects the live version"
+  },
+  "@nguniversal/common": {
+   "live": "14.2.3",
+   "class": "affects the live version"
+  },
+  "@nguniversal/express-engine": {
+   "live": "14.2.3",
+   "class": "affects the live version"
+  },
+  "@node-oauth/oauth2-server": {
+   "live": "4.3.0",
+   "class": "affects the live version"
+  },
+  "@node-saml/passport-saml": {
+   "live": "4.0.2",
+   "class": "affects the live version"
+  },
+  "@octokit/app": {
+   "live": "13.1.0",
+   "class": "introduced later"
+  },
+  "@octokit/endpoint": {
+   "live": "7.0.3",
+   "class": "introduced later"
+  },
+  "@octokit/plugin-paginate-rest": {
+   "live": "5.0.1",
+   "class": "affects the live version"
+  },
+  "@octokit/request": {
+   "live": "6.2.2",
+   "class": "affects the live version"
+  },
+  "@octokit/webhooks": {
+   "live": "10.4.0",
+   "class": "affects the live version"
+  },
+  "@okta/oidc-middleware": {
+   "live": "5.0.0",
+   "class": "already fixed, or on another release line"
+  },
+  "@opensearch-project/opensearch": {
+   "live": "2.1.0",
+   "class": "only releases that shipped malware"
+  },
+  "@opentelemetry/auto-instrumentations-node": {
+   "live": "0.36.0",
+   "class": "introduced later"
+  },
+  "@opentelemetry/core": {
+   "live": "1.8.0",
+   "class": "affects the live version"
+  },
+  "@opentelemetry/exporter-prometheus": {
+   "live": "0.34.0",
+   "class": "affects the live version"
+  },
+  "@opentelemetry/propagator-jaeger": {
+   "live": "1.8.0",
+   "class": "affects the live version"
+  },
+  "@opentelemetry/sdk-node": {
+   "live": "0.34.0",
+   "class": "introduced later"
+  },
+  "@openzeppelin/contracts": {
+   "live": "4.8.0",
+   "class": "affects the live version"
+  },
+  "@openzeppelin/contracts-upgradeable": {
+   "live": "4.8.0",
+   "class": "affects the live version"
+  },
+  "@openzeppelin/wizard": {
+   "live": "0.2.0",
+   "class": "affects the live version"
+  },
+  "@orval/core": {
+   "live": "6.11.0-alpha.13",
+   "class": "affects the live version"
+  },
+  "@parcel/reporter-dev-server": {
+   "live": "2.0.0-nightly.1223",
+   "class": "affects the live version"
+  },
+  "@pdfme/common": {
+   "live": "1.0.18",
+   "class": "affects the live version"
+  },
+  "@plone/volto": {
+   "live": "16.6.0",
+   "class": "affects the live version"
+  },
+  "@pnpm/cafs": {
+   "live": "5.0.4",
+   "class": "affects the live version"
+  },
+  "@pnpm/exe": {
+   "live": "7.21.0",
+   "class": "affects the live version"
+  },
+  "@pnpm/linux-arm64": {
+   "live": "7.21.0",
+   "class": "affects the live version"
+  },
+  "@pnpm/linux-x64": {
+   "live": "7.21.0",
+   "class": "affects the live version"
+  },
+  "@pnpm/macos-arm64": {
+   "live": "7.21.0",
+   "class": "affects the live version"
+  },
+  "@pnpm/macos-x64": {
+   "live": "7.21.0",
+   "class": "affects the live version"
+  },
+  "@pnpm/win-x64": {
+   "live": "7.21.0",
+   "class": "affects the live version"
+  },
+  "@quasar/quasar-ui-qmarkdown": {
+   "live": "2.0.0-beta.7",
+   "class": "affects the live version"
+  },
+  "@react-native-community/cli": {
+   "live": "10.0.0",
+   "class": "introduced later"
+  },
+  "@react-native-community/cli-server-api": {
+   "live": "10.0.0",
+   "class": "introduced later"
+  },
+  "@remix-run/deno": {
+   "live": "0.0.0-nightly-07930aa-20221231",
+   "class": "affects the live version"
+  },
+  "@remix-run/express": {
+   "live": "0.0.0-nightly-07930aa-20221231",
+   "class": "introduced later"
+  },
+  "@remix-run/node": {
+   "live": "0.0.0-nightly-07930aa-20221231",
+   "class": "affects the live version"
+  },
+  "@remix-run/react": {
+   "live": "0.0.0-nightly-07930aa-20221231",
+   "class": "affects the live version"
+  },
+  "@remix-run/router": {
+   "live": "1.2.1",
+   "class": "affects the live version"
+  },
+  "@remix-run/server-runtime": {
+   "live": "0.0.0-nightly-07930aa-20221231",
+   "class": "affects the live version"
+  },
+  "@rpldy/uploader": {
+   "live": "1.3.0",
+   "class": "affects the live version"
+  },
+  "@saltcorn/cli": {
+   "live": "0.8.1-rc.2",
+   "class": "affects the live version"
+  },
+  "@sap/approuter": {
+   "live": "13.0.0",
+   "class": "affects the live version"
+  },
+  "@sap/xssec": {
+   "live": "3.2.14",
+   "class": "affects the live version"
+  },
+  "@scrypted/server": {
+   "live": "0.4.11",
+   "class": "affects the live version"
+  },
+  "@sentry/browser": {
+   "live": "7.28.1",
+   "class": "affects the live version"
+  },
+  "@sentry/nextjs": {
+   "live": "7.28.1",
+   "class": "affects the live version"
+  },
+  "@sentry/node": {
+   "live": "7.28.1",
+   "class": "introduced later"
+  },
+  "@sentry/react-native": {
+   "live": "4.12.0",
+   "class": "introduced later"
+  },
+  "@sideway/formula": {
+   "live": "3.0.1",
+   "class": "already fixed, or on another release line"
+  },
+  "@simonsmith/cypress-image-snapshot": {
+   "live": "6.0.0",
+   "class": "affects the live version"
+  },
+  "@soketi/soketi": {
+   "live": "1.5.0",
+   "class": "affects the live version"
+  },
+  "@solana/web3.js": {
+   "live": "1.73.0",
+   "class": "affects the live version"
+  },
+  "@spscommerce/ds-react": {
+   "live": "6.37.3",
+   "class": "affects the live version"
+  },
+  "@stablelib/ed25519": {
+   "live": "1.0.3",
+   "class": "affects the live version"
+  },
+  "@strapi/plugin-content-manager": {
+   "live": "0.0.0-9bb6b846c5a7cc18f05596ecf9a819d95b2c5be3",
+   "class": "affects the live version"
+  },
+  "@strapi/plugin-content-type-builder": {
+   "live": "0.0.0-9bb6b846c5a7cc18f05596ecf9a819d95b2c5be3",
+   "class": "introduced later"
+  },
+  "@strapi/strapi": {
+   "live": "0.0.0-9bb6b846c5a7cc18f05596ecf9a819d95b2c5be3",
+   "class": "affects the live version"
+  },
+  "@strapi/utils": {
+   "live": "0.0.0-9bb6b846c5a7cc18f05596ecf9a819d95b2c5be3",
+   "class": "affects the live version"
+  },
+  "@stryker-mutator/util": {
+   "live": "6.3.1",
+   "class": "affects the live version"
+  },
+  "@sveltejs/adapter-node": {
+   "live": "1.0.0",
+   "class": "introduced later"
+  },
+  "@sveltejs/adapter-vercel": {
+   "live": "1.0.0",
+   "class": "affects the live version"
+  },
+  "@sveltejs/kit": {
+   "live": "1.0.1",
+   "class": "affects the live version"
+  },
+  "@tanstack/router-core": {
+   "live": "0.0.1-beta.41",
+   "class": "only releases that shipped malware"
+  },
+  "@tauri-apps/cli": {
+   "live": "2.0.0-alpha.1",
+   "class": "affects the live version"
+  },
+  "@theia/debug": {
+   "live": "1.33.0-next.25",
+   "class": "affects the live version"
+  },
+  "@theia/task": {
+   "live": "1.33.0-next.25",
+   "class": "affects the live version"
+  },
+  "@theia/workspace": {
+   "live": "1.33.0-next.25",
+   "class": "affects the live version"
+  },
+  "@thi.ng/paths": {
+   "live": "5.1.27",
+   "class": "affects the live version"
+  },
+  "@tinacms/app": {
+   "live": "1.0.4",
+   "class": "affects the live version"
+  },
+  "@tiptap/extension-link": {
+   "live": "2.0.0-beta.209",
+   "class": "affects the live version"
+  },
+  "@tomphttp/bare-server-node": {
+   "live": "1.2.2",
+   "class": "affects the live version"
+  },
+  "@trpc/server": {
+   "live": "10.7.0",
+   "class": "introduced later"
+  },
+  "@tryghost/members-csv": {
+   "live": "1.2.16",
+   "class": "affects the live version"
+  },
+  "@tryghost/portal": {
+   "live": "2.22.0",
+   "class": "affects the live version"
+  },
+  "@turbo/codemod": {
+   "live": "1.7.0-canary.5",
+   "class": "introduced later"
+  },
+  "@tutao/tutanota-utils": {
+   "live": "3.106.4",
+   "class": "affects the live version"
+  },
+  "@udecode/plate-core": {
+   "live": "18.13.0",
+   "class": "affects the live version"
+  },
+  "@udecode/plate-link": {
+   "live": "18.13.0",
+   "class": "affects the live version"
+  },
+  "@udecode/plate-media": {
+   "live": "18.13.1",
+   "class": "affects the live version"
+  },
+  "@uniswap/universal-router": {
+   "live": "1.2.2",
+   "class": "already fixed, or on another release line"
+  },
+  "@vendure/core": {
+   "live": "2.0.0-next.27",
+   "class": "affects the live version"
+  },
+  "@veramo/data-store": {
+   "live": "4.2.1-next.5",
+   "class": "affects the live version"
+  },
+  "@vitest/browser": {
+   "live": "0.26.2",
+   "class": "affects the live version"
+  },
+  "@vue/cli-plugin-pwa": {
+   "live": "5.0.8",
+   "class": "affects the live version"
+  },
+  "@wangeditor/editor": {
+   "live": "5.1.23",
+   "class": "already fixed, or on another release line"
+  },
+  "@wdio/browserstack-service": {
+   "live": "7.29.1",
+   "class": "affects the live version"
+  },
+  "@web3-react/coinbase-wallet": {
+   "live": "8.0.34-beta.0",
+   "class": "affects the live version"
+  },
+  "@web3-react/walletconnect": {
+   "live": "8.0.36-beta.0",
+   "class": "affects the live version"
+  },
+  "@webrecorder/wabac": {
+   "live": "2.14.1",
+   "class": "affects the live version"
+  },
+  "@xmldom/xmldom": {
+   "live": "0.7.9",
+   "class": "affects the live version"
+  },
+  "@zag-js/core": {
+   "live": "0.2.4",
+   "class": "affects the live version"
+  },
+  "@zenuml/core": {
+   "live": "2.0.20",
+   "class": "affects the live version"
+  },
+  "@zowe/cli": {
+   "live": "7.9.4",
+   "class": "introduced later"
+  },
+  "@zowe/imperative": {
+   "live": "5.7.5",
+   "class": "already fixed, or on another release line"
+  },
+  "ContentTools": {
+   "live": "1.6.16",
+   "class": "affects the live version"
+  },
+  "adm-zip": {
+   "live": "0.5.10",
+   "class": "affects the live version"
+  },
+  "ag-grid-community": {
+   "live": "28.2.1",
+   "class": "affects the live version"
+  },
+  "ag-grid-enterprise": {
+   "live": "28.2.1",
+   "class": "affects the live version"
+  },
+  "ajv": {
+   "live": "8.11.2",
+   "class": "affects the live version"
+  },
+  "algoliasearch-helper": {
+   "live": "3.11.1",
+   "class": "affects the live version"
+  },
+  "angular": {
+   "live": "1.8.3",
+   "class": "affects the live version"
+  },
+  "angular-expressions": {
+   "live": "1.1.8",
+   "class": "affects the live version"
+  },
+  "angular-sanitize": {
+   "live": "1.8.3",
+   "class": "affects the live version"
+  },
+  "angular-server-side-configuration": {
+   "live": "15.0.2",
+   "class": "affects the live version"
+  },
+  "apollo-server": {
+   "live": "3.11.1",
+   "class": "affects the live version"
+  },
+  "apollo-server-core": {
+   "live": "3.11.1",
+   "class": "affects the live version"
+  },
+  "apostrophe": {
+   "live": "3.36.0",
+   "class": "affects the live version"
+  },
+  "app-builder-lib": {
+   "live": "24.0.0-alpha.8",
+   "class": "affects the live version"
+  },
+  "astro": {
+   "live": "1.8.0",
+   "class": "affects the live version"
+  },
+  "auth0-js": {
+   "live": "9.20.0",
+   "class": "affects the live version"
+  },
+  "aws-cdk": {
+   "live": "1.186.1",
+   "class": "introduced later"
+  },
+  "aws-cdk-lib": {
+   "live": "2.58.1",
+   "class": "affects the live version"
+  },
+  "aws-sdk": {
+   "live": "2.1286.0",
+   "class": "affects the live version"
+  },
+  "axios": {
+   "live": "1.2.2",
+   "class": "affects the live version"
+  },
+  "axios-cache-interceptor": {
+   "live": "1.0.0",
+   "class": "affects the live version"
+  },
+  "azle": {
+   "live": "0.9.0",
+   "class": "introduced later"
+  },
+  "baileys": {
+   "live": "6.0.5",
+   "class": "affects the live version"
+  },
+  "base-x": {
+   "live": "4.0.0",
+   "class": "affects the live version"
+  },
+  "basic-ftp": {
+   "live": "5.0.2",
+   "class": "affects the live version"
+  },
+  "billboard.js": {
+   "live": "3.7.0-next.2",
+   "class": "affects the live version"
+  },
+  "binary-parser": {
+   "live": "2.2.1",
+   "class": "affects the live version"
+  },
+  "blitz": {
+   "live": "2.0.0-beta.20",
+   "class": "affects the live version"
+  },
+  "bn.js": {
+   "live": "5.2.1",
+   "class": "affects the live version"
+  },
+  "body-parser": {
+   "live": "1.20.1",
+   "class": "affects the live version"
+  },
+  "bootbox": {
+   "live": "6.0.0",
+   "class": "affects the live version"
+  },
+  "bootstrap": {
+   "live": "5.3.0-alpha1",
+   "class": "already fixed, or on another release line"
+  },
+  "bootstrap-sass": {
+   "live": "3.4.3",
+   "class": "only withdrawn advisories"
+  },
+  "browserstack-local": {
+   "live": "1.5.1",
+   "class": "affects the live version"
+  },
+  "builder-util-runtime": {
+   "live": "9.2.0-alpha.2",
+   "class": "affects the live version"
+  },
+  "cacheable-request": {
+   "live": "10.2.4",
+   "class": "only withdrawn advisories"
+  },
+  "canvg": {
+   "live": "4.0.1",
+   "class": "affects the live version"
+  },
+  "cdk": {
+   "live": "1.186.1",
+   "class": "introduced later"
+  },
+  "cesium": {
+   "live": "1.100.0",
+   "class": "only withdrawn advisories"
+  },
+  "chromedriver": {
+   "live": "108.0.0",
+   "class": "affects the live version"
+  },
+  "ckeditor-wordcount-plugin": {
+   "live": "1.17.10",
+   "class": "affects the live version"
+  },
+  "ckeditor4": {
+   "live": "4.20.1",
+   "class": "affects the live version"
+  },
+  "ckeditor5": {
+   "live": "35.4.0",
+   "class": "affects the live version"
+  },
+  "clevertap-cordova": {
+   "live": "2.6.0",
+   "class": "affects the live version"
+  },
+  "clevertap-web-sdk": {
+   "live": "1.3.5",
+   "class": "affects the live version"
+  },
+  "cloudinary": {
+   "live": "1.33.0",
+   "class": "affects the live version"
+  },
+  "code-server": {
+   "live": "4.9.1",
+   "class": "affects the live version"
+  },
+  "codeceptjs": {
+   "live": "3.3.7",
+   "class": "introduced later"
+  },
+  "color": {
+   "live": "4.2.3",
+   "class": "only releases that shipped malware"
+  },
+  "color-name": {
+   "live": "2.0.0",
+   "class": "only releases that shipped malware"
+  },
+  "color-string": {
+   "live": "1.9.1",
+   "class": "only releases that shipped malware"
+  },
+  "compressing": {
+   "live": "1.6.3",
+   "class": "affects the live version"
+  },
+  "content-security-policy-parser": {
+   "live": "0.4.1",
+   "class": "affects the live version"
+  },
+  "convict": {
+   "live": "6.2.3",
+   "class": "affects the live version"
+  },
+  "cookie": {
+   "live": "0.5.0",
+   "class": "affects the live version"
+  },
+  "critters": {
+   "live": "0.0.16",
+   "class": "introduced later"
+  },
+  "cyberchef": {
+   "live": "9.55.0",
+   "class": "affects the live version"
+  },
+  "danger": {
+   "live": "11.2.0",
+   "class": "affects the live version"
+  },
+  "darkreader": {
+   "live": "4.9.58",
+   "class": "affects the live version"
+  },
+  "dash-core-components": {
+   "live": "2.7.1",
+   "class": "affects the live version"
+  },
+  "dash-html-components": {
+   "live": "2.0.7",
+   "class": "affects the live version"
+  },
+  "dd-trace": {
+   "live": "3.9.3",
+   "class": "affects the live version"
+  },
+  "debug": {
+   "live": "4.3.4",
+   "class": "already fixed, or on another release line"
+  },
+  "decode-uri-component": {
+   "live": "0.4.1",
+   "class": "affects the live version"
+  },
+  "deepmerge-ts": {
+   "live": "4.2.2",
+   "class": "affects the live version"
+  },
+  "defu": {
+   "live": "6.1.1",
+   "class": "affects the live version"
+  },
+  "deobfuscator": {
+   "live": "2.4.1",
+   "class": "affects the live version"
+  },
+  "devalue": {
+   "live": "4.2.0",
+   "class": "affects the live version"
+  },
+  "diff": {
+   "live": "5.1.0",
+   "class": "affects the live version"
+  },
+  "directus": {
+   "live": "9.22.1",
+   "class": "affects the live version"
+  },
+  "dom-expressions": {
+   "live": "0.35.9",
+   "class": "affects the live version"
+  },
+  "dompurify": {
+   "live": "2.4.1",
+   "class": "affects the live version"
+  },
+  "drizzle-orm": {
+   "live": "0.14.2-9ba6169",
+   "class": "affects the live version"
+  },
+  "dset": {
+   "live": "3.1.2",
+   "class": "affects the live version"
+  },
+  "duckdb": {
+   "live": "0.6.2-dev912.0",
+   "class": "only releases that shipped malware"
+  },
+  "ecdh": {
+   "live": "0.2.0",
+   "class": "already fixed, or on another release line"
+  },
+  "echarts": {
+   "live": "5.4.1",
+   "class": "affects the live version"
+  },
+  "ejs": {
+   "live": "3.1.8",
+   "class": "affects the live version"
+  },
+  "electron": {
+   "live": "23.0.0-alpha.3",
+   "class": "affects the live version"
+  },
+  "electron-pdf": {
+   "live": "20.0.0",
+   "class": "affects the live version"
+  },
+  "electron-updater": {
+   "live": "6.0.0-alpha.6",
+   "class": "affects the live version"
+  },
+  "element-plus": {
+   "live": "2.2.28",
+   "class": "affects the live version"
+  },
+  "elysia": {
+   "live": "0.1.2",
+   "class": "affects the live version"
+  },
+  "engine.io": {
+   "live": "3.6.1",
+   "class": "introduced later"
+  },
+  "erxes": {
+   "live": "0.3.94",
+   "class": "affects the live version"
+  },
+  "es5-ext": {
+   "live": "0.10.62",
+   "class": "affects the live version"
+  },
+  "esbuild": {
+   "live": "0.16.12",
+   "class": "affects the live version"
+  },
+  "eslint": {
+   "live": "8.31.0",
+   "class": "only withdrawn advisories"
+  },
+  "eslint-config-prettier": {
+   "live": "8.5.0",
+   "class": "only releases that shipped malware"
+  },
+  "eslint-detailed-reporter": {
+   "live": "0.9.0",
+   "class": "affects the live version"
+  },
+  "eslint-plugin-prettier": {
+   "live": "5.0.0-alpha.0",
+   "class": "only releases that shipped malware"
+  },
+  "estree-util-value-to-estree": {
+   "live": "2.1.0",
+   "class": "affects the live version"
+  },
+  "exifreader": {
+   "live": "4.9.1",
+   "class": "affects the live version"
+  },
+  "exiftool-vendored": {
+   "live": "18.6.0",
+   "class": "affects the live version"
+  },
+  "expo": {
+   "live": "46.0.19",
+   "class": "affects the live version"
+  },
+  "express": {
+   "live": "4.18.2",
+   "class": "affects the live version"
+  },
+  "express-rate-limit": {
+   "live": "6.7.0",
+   "class": "introduced later"
+  },
+  "express-xss-sanitizer": {
+   "live": "1.1.6",
+   "class": "affects the live version"
+  },
+  "express-zod-api": {
+   "live": "8.8.1",
+   "class": "affects the live version"
+  },
+  "external-svg-loader": {
+   "live": "1.6.1",
+   "class": "affects the live version"
+  },
+  "fabric": {
+   "live": "5.3.0",
+   "class": "affects the live version"
+  },
+  "fast-jwt": {
+   "live": "2.0.2",
+   "class": "affects the live version"
+  },
+  "fast-redact": {
+   "live": "3.1.2",
+   "class": "only withdrawn advisories"
+  },
+  "fast-uri": {
+   "live": "2.2.0",
+   "class": "affects the live version"
+  },
+  "fast-xml-parser": {
+   "live": "4.0.12",
+   "class": "affects the live version"
+  },
+  "fastify": {
+   "live": "3.29.4",
+   "class": "affects the live version"
+  },
+  "fflate": {
+   "live": "0.7.4",
+   "class": "affects the live version"
+  },
+  "fido2-lib": {
+   "live": "3.3.5",
+   "class": "affects the live version"
+  },
+  "file-type": {
+   "live": "18.0.0",
+   "class": "affects the live version"
+  },
+  "find-exec": {
+   "live": "1.0.2",
+   "class": "affects the live version"
+  },
+  "find-my-way": {
+   "live": "7.3.1",
+   "class": "affects the live version"
+  },
+  "firebase": {
+   "live": "9.15.0-canary.06dc1364d",
+   "class": "affects the live version"
+  },
+  "firebase-tools": {
+   "live": "11.19.0",
+   "class": "affects the live version"
+  },
+  "flatted": {
+   "live": "3.2.7",
+   "class": "affects the live version"
+  },
+  "follow-redirects": {
+   "live": "1.15.2",
+   "class": "affects the live version"
+  },
+  "formidable": {
+   "live": "2.1.2",
+   "class": "affects the live version"
+  },
+  "formio": {
+   "live": "2.5.5-rc.1",
+   "class": "affects the live version"
+  },
+  "foundation-sites": {
+   "live": "6.7.5",
+   "class": "already fixed, or on another release line"
+  },
+  "froala-editor": {
+   "live": "4.0.16",
+   "class": "affects the live version"
+  },
+  "gatsby": {
+   "live": "4.25.1",
+   "class": "affects the live version"
+  },
+  "gatsby-plugin-sharp": {
+   "live": "5.3.2",
+   "class": "affects the live version"
+  },
+  "gatsby-transformer-remark": {
+   "live": "5.25.1",
+   "class": "already fixed, or on another release line"
+  },
+  "generator-jhipster": {
+   "live": "7.9.3",
+   "class": "already fixed, or on another release line"
+  },
+  "genieacs": {
+   "live": "1.2.9",
+   "class": "already fixed, or on another release line"
+  },
+  "get-jwks": {
+   "live": "8.0.3",
+   "class": "affects the live version"
+  },
+  "gettext-converter": {
+   "live": "1.2.3",
+   "class": "affects the live version"
+  },
+  "gettext.js": {
+   "live": "1.2.0",
+   "class": "affects the live version"
+  },
+  "ghost": {
+   "live": "5.26.4",
+   "class": "affects the live version"
+  },
+  "git-commit-info": {
+   "live": "2.0.1",
+   "class": "affects the live version"
+  },
+  "glob": {
+   "live": "7.2.3",
+   "class": "introduced later"
+  },
+  "google-translate-api-browser": {
+   "live": "3.0.0",
+   "class": "affects the live version"
+  },
+  "got-fetch": {
+   "live": "5.1.2",
+   "class": "only releases that shipped malware"
+  },
+  "graphql": {
+   "live": "17.0.0-alpha.2.canary.pr.3754.1564174b0dc26e0adf7ff2833716d06606b06a20",
+   "class": "already fixed, or on another release line"
+  },
+  "graphql-modules": {
+   "live": "2.1.1-alpha-20221226202010-1f0a98f6",
+   "class": "introduced later"
+  },
+  "h3": {
+   "live": "1.0.2",
+   "class": "affects the live version"
+  },
+  "happy-dom": {
+   "live": "8.1.1",
+   "class": "affects the live version"
+  },
+  "hashi-vault-js": {
+   "live": "0.4.12",
+   "class": "affects the live version"
+  },
+  "hexo": {
+   "live": "6.3.0",
+   "class": "affects the live version"
+  },
+  "highlight.run": {
+   "live": "5.1.8",
+   "class": "affects the live version"
+  },
+  "hono": {
+   "live": "2.7.1",
+   "class": "affects the live version"
+  },
+  "http-proxy-middleware": {
+   "live": "3.0.0-beta.0",
+   "class": "some introduced later, some already fixed"
+  },
+  "hull.js": {
+   "live": "1.0.3",
+   "class": "affects the live version"
+  },
+  "hydrooj": {
+   "live": "4.5.1",
+   "class": "introduced later"
+  },
+  "i18next-fs-backend": {
+   "live": "2.1.1",
+   "class": "affects the live version"
+  },
+  "i18next-http-backend": {
+   "live": "2.1.1",
+   "class": "affects the live version"
+  },
+  "i18next-http-middleware": {
+   "live": "3.2.1",
+   "class": "affects the live version"
+  },
+  "i18next-locize-backend": {
+   "live": "6.1.1",
+   "class": "affects the live version"
+  },
+  "image-size": {
+   "live": "1.0.2",
+   "class": "affects the live version"
+  },
+  "images": {
+   "live": "3.2.4",
+   "class": "affects the live version"
+  },
+  "immutable": {
+   "live": "4.2.1",
+   "class": "affects the live version"
+  },
+  "import-in-the-middle": {
+   "live": "1.3.4",
+   "class": "affects the live version"
+  },
+  "inngest": {
+   "live": "0.8.9",
+   "class": "introduced later"
+  },
+  "intercom-client": {
+   "live": "4.0.0",
+   "class": "only releases that shipped malware"
+  },
+  "ip": {
+   "live": "1.1.8",
+   "class": "affects the live version"
+  },
+  "ipx": {
+   "live": "1.0.0-2",
+   "class": "affects the live version"
+  },
+  "izimodal": {
+   "live": "1.6.1",
+   "class": "already fixed, or on another release line"
+  },
+  "jodit": {
+   "live": "3.24.2",
+   "class": "affects the live version"
+  },
+  "joi": {
+   "live": "17.7.0",
+   "class": "affects the live version"
+  },
+  "jose": {
+   "live": "4.11.1",
+   "class": "affects the live version"
+  },
+  "jose-node-cjs-runtime": {
+   "live": "4.11.1",
+   "class": "affects the live version"
+  },
+  "jquery": {
+   "live": "3.6.3",
+   "class": "only withdrawn advisories"
+  },
+  "jquery-validation": {
+   "live": "1.19.5",
+   "class": "affects the live version"
+  },
+  "js-object-utilities": {
+   "live": "2.1.0",
+   "class": "affects the live version"
+  },
+  "jsii": {
+   "live": "1.72.0",
+   "class": "introduced later"
+  },
+  "jsii-diff": {
+   "live": "1.72.0",
+   "class": "affects the live version"
+  },
+  "json-2-csv": {
+   "live": "3.18.0",
+   "class": "affects the live version"
+  },
+  "json-logic-js": {
+   "live": "2.0.2",
+   "class": "already fixed, or on another release line"
+  },
+  "jsonata": {
+   "live": "2.0.0",
+   "class": "affects the live version"
+  },
+  "jsonpath-plus": {
+   "live": "7.2.0",
+   "class": "affects the live version"
+  },
+  "jspdf": {
+   "live": "2.5.1",
+   "class": "affects the live version"
+  },
+  "jspreadsheet-ce": {
+   "live": "4.10.2",
+   "class": "already fixed, or on another release line"
+  },
+  "jsreport": {
+   "live": "3.9.0",
+   "class": "affects the live version"
+  },
+  "jsrsasign": {
+   "live": "10.6.1",
+   "class": "affects the live version"
+  },
+  "jsuites": {
+   "live": "4.17.7",
+   "class": "affects the live version"
+  },
+  "jszip": {
+   "live": "3.10.1",
+   "class": "already fixed, or on another release line"
+  },
+  "katex": {
+   "live": "0.16.4",
+   "class": "affects the live version"
+  },
+  "keycloak-connect": {
+   "live": "20.0.2",
+   "class": "affects the live version"
+  },
+  "koa": {
+   "live": "2.14.1",
+   "class": "affects the live version"
+  },
+  "kysely": {
+   "live": "0.23.3",
+   "class": "affects the live version"
+  },
+  "launch-editor": {
+   "live": "2.6.0",
+   "class": "affects the live version"
+  },
+  "layui": {
+   "live": "2.8.0-rc.5",
+   "class": "affects the live version"
+  },
+  "libreoffice-convert": {
+   "live": "1.4.1",
+   "class": "affects the live version"
+  },
+  "libxmljs": {
+   "live": "0.19.10",
+   "class": "affects the live version"
+  },
+  "libxmljs2": {
+   "live": "0.31.0",
+   "class": "affects the live version"
+  },
+  "lilconfig": {
+   "live": "2.0.6",
+   "class": "introduced later"
+  },
+  "link-preview-js": {
+   "live": "3.0.4",
+   "class": "affects the live version"
+  },
+  "linkify-it": {
+   "live": "4.0.1",
+   "class": "affects the live version"
+  },
+  "linkifyjs": {
+   "live": "4.0.2",
+   "class": "introduced later"
+  },
+  "liquidjs": {
+   "live": "10.3.3",
+   "class": "affects the live version"
+  },
+  "locize": {
+   "live": "2.4.5",
+   "class": "affects the live version"
+  },
+  "lockfile-lint-api": {
+   "live": "5.5.0",
+   "class": "affects the live version"
+  },
+  "locutus": {
+   "live": "2.0.16",
+   "class": "affects the live version"
+  },
+  "luxon": {
+   "live": "3.2.0",
+   "class": "affects the live version"
+  },
+  "maildev": {
+   "live": "2.0.5",
+   "class": "affects the live version"
+  },
+  "mailgen": {
+   "live": "2.0.27",
+   "class": "affects the live version"
+  },
+  "mailparser": {
+   "live": "3.6.3",
+   "class": "affects the live version"
+  },
+  "makerjs": {
+   "live": "0.17.2",
+   "class": "affects the live version"
+  },
+  "mammoth": {
+   "live": "1.5.1",
+   "class": "affects the live version"
+  },
+  "mapshaper": {
+   "live": "0.6.15",
+   "class": "affects the live version"
+  },
+  "mariadb": {
+   "live": "3.0.2",
+   "class": "affects the live version"
+  },
+  "markdown-it": {
+   "live": "13.0.1",
+   "class": "affects the live version"
+  },
+  "markdown-pdf": {
+   "live": "11.0.0",
+   "class": "affects the live version"
+  },
+  "markdown-to-jsx": {
+   "live": "7.1.8",
+   "class": "affects the live version"
+  },
+  "marked": {
+   "live": "4.2.5",
+   "class": "some introduced later, some already fixed"
+  },
+  "marko": {
+   "live": "5.22.0",
+   "class": "affects the live version"
+  },
+  "math-codegen": {
+   "live": "0.4.1",
+   "class": "affects the live version"
+  },
+  "mathjax": {
+   "live": "4.0.0-alpha.1",
+   "class": "already fixed, or on another release line"
+  },
+  "mathjs": {
+   "live": "11.5.0",
+   "class": "introduced later"
+  },
+  "mathlive": {
+   "live": "0.86.0",
+   "class": "affects the live version"
+  },
+  "matrix-appservice-bridge": {
+   "live": "8.0.0",
+   "class": "affects the live version"
+  },
+  "matrix-js-sdk": {
+   "live": "23.0.0",
+   "class": "affects the live version"
+  },
+  "matrix-react-sdk": {
+   "live": "3.63.0",
+   "class": "affects the live version"
+  },
+  "md-to-pdf": {
+   "live": "5.2.1",
+   "class": "affects the live version"
+  },
+  "mdast-util-to-hast": {
+   "live": "12.2.4",
+   "class": "introduced later"
+  },
+  "mediasoup": {
+   "live": "3.11.4",
+   "class": "introduced later"
+  },
+  "mercurius": {
+   "live": "11.4.0",
+   "class": "affects the live version"
+  },
+  "mermaid": {
+   "live": "9.3.0",
+   "class": "affects the live version"
+  },
+  "meshcentral": {
+   "live": "1.1.2",
+   "class": "affects the live version"
+  },
+  "messageformat": {
+   "live": "4.0.0-2",
+   "class": "already fixed, or on another release line"
+  },
+  "meteor": {
+   "live": "2.9.0",
+   "class": "affects the live version"
+  },
+  "micromatch": {
+   "live": "4.0.5",
+   "class": "affects the live version"
+  },
+  "miniflare": {
+   "live": "2.11.0",
+   "class": "introduced later"
+  },
+  "minimatch": {
+   "live": "5.1.2",
+   "class": "affects the live version"
+  },
+  "misskey-js": {
+   "live": "0.0.14",
+   "class": "introduced later"
+  },
+  "mjml": {
+   "live": "4.13.0",
+   "class": "affects the live version"
+  },
+  "module-from-string": {
+   "live": "3.3.0",
+   "class": "affects the live version"
+  },
+  "mongo-express": {
+   "live": "1.0.0",
+   "class": "affects the live version"
+  },
+  "mongodb": {
+   "live": "4.13.0",
+   "class": "affects the live version"
+  },
+  "mongoose": {
+   "live": "6.8.2",
+   "class": "affects the live version"
+  },
+  "mongosh": {
+   "live": "1.6.1",
+   "class": "affects the live version"
+  },
+  "msgpackr": {
+   "live": "1.8.1",
+   "class": "affects the live version"
+  },
+  "muhammara": {
+   "live": "3.6.0-beta.1",
+   "class": "affects the live version"
+  },
+  "multer": {
+   "live": "1.4.5-lts.1",
+   "class": "affects the live version"
+  },
+  "multiparty": {
+   "live": "4.2.3",
+   "class": "affects the live version"
+  },
+  "music-metadata": {
+   "live": "8.1.0",
+   "class": "affects the live version"
+  },
+  "mysql2": {
+   "live": "3.0.0-rc.1",
+   "class": "affects the live version"
+  },
+  "n8n": {
+   "live": "0.209.4",
+   "class": "affects the live version"
+  },
+  "n8n-nodes-base": {
+   "live": "0.207.2",
+   "class": "affects the live version"
+  },
+  "nanoid": {
+   "live": "4.0.0",
+   "class": "affects the live version"
+  },
+  "network": {
+   "live": "0.6.1",
+   "class": "affects the live version"
+  },
+  "next": {
+   "live": "13.1.1",
+   "class": "affects the live version"
+  },
+  "next-auth": {
+   "live": "4.18.7",
+   "class": "affects the live version"
+  },
+  "next-intl": {
+   "live": "2.11.0-alpha.5",
+   "class": "affects the live version"
+  },
+  "next-mdx-remote": {
+   "live": "4.2.0",
+   "class": "introduced later"
+  },
+  "next-tinacms-cloudinary": {
+   "live": "0.0.0-20221123195047",
+   "class": "affects the live version"
+  },
+  "ngrok": {
+   "live": "4.3.3",
+   "class": "affects the live version"
+  },
+  "ngx-extended-pdf-viewer": {
+   "live": "16.0.0-alpha.1",
+   "class": "introduced later"
+  },
+  "nitropack": {
+   "live": "1.0.0",
+   "class": "affects the live version"
+  },
+  "nocodb": {
+   "live": "0.101.0-beta.0",
+   "class": "affects the live version"
+  },
+  "node-forge": {
+   "live": "1.3.1",
+   "class": "affects the live version"
+  },
+  "node-jose": {
+   "live": "2.1.1",
+   "class": "affects the live version"
+  },
+  "node-opcua": {
+   "live": "2.87.0",
+   "class": "affects the live version"
+  },
+  "node-saml": {
+   "live": "3.1.2",
+   "class": "affects the live version"
+  },
+  "nodemailer": {
+   "live": "6.8.0",
+   "class": "affects the live version"
+  },
+  "nope-validator": {
+   "live": "1.0.4",
+   "class": "already fixed, or on another release line"
+  },
+  "npm": {
+   "live": "6.14.18",
+   "class": "only withdrawn advisories"
+  },
+  "nuxt": {
+   "live": "3.0.0",
+   "class": "affects the live version"
+  },
+  "nuxt-api-party": {
+   "live": "0.6.4",
+   "class": "affects the live version"
+  },
+  "nuxt-og-image": {
+   "live": "0.5.5",
+   "class": "affects the live version"
+  },
+  "nx": {
+   "live": "15.4.3-beta.1",
+   "class": "introduced later"
+  },
+  "oceanic.js": {
+   "live": "1.4.1-dev.b5d0956",
+   "class": "affects the live version"
+  },
+  "octokit": {
+   "live": "2.0.10",
+   "class": "affects the live version"
+  },
+  "openpgp": {
+   "live": "5.5.0",
+   "class": "affects the live version"
+  },
+  "orejime": {
+   "live": "2.2.1",
+   "class": "affects the live version"
+  },
+  "pacote": {
+   "live": "15.0.8",
+   "class": "affects the live version"
+  },
+  "pagefind": {
+   "live": "0.10.6",
+   "class": "affects the live version"
+  },
+  "papaparse": {
+   "live": "5.3.2",
+   "class": "only withdrawn advisories"
+  },
+  "parse": {
+   "live": "4.0.0-alpha.4",
+   "class": "affects the live version"
+  },
+  "parse-dashboard": {
+   "live": "5.1.0-alpha.1",
+   "class": "introduced later"
+  },
+  "parse-server": {
+   "live": "6.0.0-alpha.17",
+   "class": "affects the live version"
+  },
+  "parse-uri": {
+   "live": "1.0.7",
+   "class": "affects the live version"
+  },
+  "passport-saml": {
+   "live": "3.2.4",
+   "class": "affects the live version"
+  },
+  "path-to-regexp": {
+   "live": "6.2.1",
+   "class": "affects the live version"
+  },
+  "payload": {
+   "live": "1.4.1",
+   "class": "affects the live version"
+  },
+  "pdfjs-dist": {
+   "live": "3.1.81",
+   "class": "affects the live version"
+  },
+  "pdfmake": {
+   "live": "0.3.0-beta.4",
+   "class": "affects the live version"
+  },
+  "petite-vue-i18n": {
+   "live": "9.3.0-beta.12-8236c33",
+   "class": "introduced later"
+  },
+  "pg-promise": {
+   "live": "11.0.2",
+   "class": "affects the live version"
+  },
+  "phin": {
+   "live": "3.7.0",
+   "class": "affects the live version"
+  },
+  "phoenix_html": {
+   "live": "3.2.0",
+   "class": "already fixed, or on another release line"
+  },
+  "picomatch": {
+   "live": "2.3.1",
+   "class": "affects the live version"
+  },
+  "pkg": {
+   "live": "5.8.0",
+   "class": "affects the live version"
+  },
+  "playwright": {
+   "live": "1.30.0-alpha-dec-31-2022",
+   "class": "affects the live version"
+  },
+  "plotly.js": {
+   "live": "2.17.0",
+   "class": "affects the live version"
+  },
+  "pm2": {
+   "live": "5.2.2",
+   "class": "affects the live version"
+  },
+  "pnpm": {
+   "live": "7.21.0",
+   "class": "affects the live version"
+  },
+  "postcss": {
+   "live": "8.4.20",
+   "class": "affects the live version"
+  },
+  "postcss-selector-parser": {
+   "live": "6.0.11",
+   "class": "introduced later"
+  },
+  "posthog-js": {
+   "live": "1.39.0",
+   "class": "affects the live version"
+  },
+  "preact": {
+   "live": "10.11.3",
+   "class": "introduced later"
+  },
+  "prebid-universal-creative": {
+   "live": "1.14.2",
+   "class": "only releases that shipped malware"
+  },
+  "prebid.js": {
+   "live": "7.31.0",
+   "class": "only releases that shipped malware"
+  },
+  "prismjs": {
+   "live": "1.29.0",
+   "class": "affects the live version"
+  },
+  "private-ip": {
+   "live": "3.0.0",
+   "class": "affects the live version"
+  },
+  "probot": {
+   "live": "12.2.8",
+   "class": "affects the live version"
+  },
+  "protobufjs": {
+   "live": "7.1.2",
+   "class": "affects the live version"
+  },
+  "protobufjs-cli": {
+   "live": "1.0.2",
+   "class": "affects the live version"
+  },
+  "pubnub": {
+   "live": "7.2.2",
+   "class": "affects the live version"
+  },
+  "qs": {
+   "live": "6.11.0",
+   "class": "affects the live version"
+  },
+  "quasar": {
+   "live": "2.11.3",
+   "class": "affects the live version"
+  },
+  "ra-ui-materialui": {
+   "live": "4.6.2",
+   "class": "affects the live version"
+  },
+  "rangy": {
+   "live": "1.3.1",
+   "class": "affects the live version"
+  },
+  "re2": {
+   "live": "1.18.0",
+   "class": "affects the live version"
+  },
+  "react-admin": {
+   "live": "4.6.2",
+   "class": "affects the live version"
+  },
+  "react-devtools-core": {
+   "live": "4.27.1",
+   "class": "affects the live version"
+  },
+  "react-draft-wysiwyg": {
+   "live": "1.15.0",
+   "class": "affects the live version"
+  },
+  "react-native-document-picker": {
+   "live": "8.1.3",
+   "class": "affects the live version"
+  },
+  "react-native-mmkv": {
+   "live": "2.5.1",
+   "class": "affects the live version"
+  },
+  "react-pdf": {
+   "live": "6.2.1",
+   "class": "affects the live version"
+  },
+  "react-router": {
+   "live": "6.6.1",
+   "class": "affects the live version"
+  },
+  "react-router-dom": {
+   "live": "6.6.1",
+   "class": "introduced later"
+  },
+  "react-server-dom-webpack": {
+   "live": "0.0.0-experimental-de7d1c907-20221223",
+   "class": "introduced later"
+  },
+  "redoc": {
+   "live": "2.0.0",
+   "class": "affects the live version"
+  },
+  "remotion": {
+   "live": "3.3.25",
+   "class": "affects the live version"
+  },
+  "renovate": {
+   "live": "34.77.0",
+   "class": "affects the live version"
+  },
+  "request-filtering-agent": {
+   "live": "1.1.2",
+   "class": "affects the live version"
+  },
+  "rollbar": {
+   "live": "2.26.0",
+   "class": "affects the live version"
+  },
+  "rollup": {
+   "live": "3.9.0",
+   "class": "affects the live version"
+  },
+  "rsshub": {
+   "live": "1.0.0-master.fe560d2",
+   "class": "already fixed, or on another release line"
+  },
+  "sails": {
+   "live": "1.5.3",
+   "class": "affects the live version"
+  },
+  "samlify": {
+   "live": "2.8.7",
+   "class": "affects the live version"
+  },
+  "sanitize-html": {
+   "live": "2.8.1",
+   "class": "affects the live version"
+  },
+  "scim-patch": {
+   "live": "0.6.7",
+   "class": "affects the live version"
+  },
+  "secp256k1": {
+   "live": "5.0.0",
+   "class": "affects the live version"
+  },
+  "semver": {
+   "live": "7.3.8",
+   "class": "affects the live version"
+  },
+  "send": {
+   "live": "0.18.0",
+   "class": "affects the live version"
+  },
+  "sequelize": {
+   "live": "6.28.0",
+   "class": "affects the live version"
+  },
+  "sequelize-typescript": {
+   "live": "2.1.5",
+   "class": "affects the live version"
+  },
+  "serve-static": {
+   "live": "1.15.0",
+   "class": "affects the live version"
+  },
+  "serverless": {
+   "live": "3.26.0-b7d6af6b",
+   "class": "introduced later"
+  },
+  "ses": {
+   "live": "0.18.1",
+   "class": "affects the live version"
+  },
+  "shakapacker": {
+   "live": "6.5.5",
+   "class": "affects the live version"
+  },
+  "sharp": {
+   "live": "0.31.3",
+   "class": "affects the live version"
+  },
+  "shell-quote": {
+   "live": "1.7.4",
+   "class": "affects the live version"
+  },
+  "shescape": {
+   "live": "1.6.1",
+   "class": "affects the live version"
+  },
+  "showdown": {
+   "live": "2.1.0",
+   "class": "affects the live version"
+  },
+  "signalk-server": {
+   "live": "1.46.3",
+   "class": "affects the live version"
+  },
+  "sigstore": {
+   "live": "0.2.0",
+   "class": "affects the live version"
+  },
+  "simple-git": {
+   "live": "3.15.1",
+   "class": "affects the live version"
+  },
+  "slim-select": {
+   "live": "2.3.3",
+   "class": "affects the live version"
+  },
+  "sm-crypto": {
+   "live": "0.3.11",
+   "class": "affects the live version"
+  },
+  "smtp-server": {
+   "live": "3.11.0",
+   "class": "affects the live version"
+  },
+  "snarkjs": {
+   "live": "0.5.0",
+   "class": "affects the live version"
+  },
+  "snowflake-sdk": {
+   "live": "1.6.17",
+   "class": "affects the live version"
+  },
+  "snyk": {
+   "live": "1.1080.0",
+   "class": "affects the live version"
+  },
+  "snyk-gradle-plugin": {
+   "live": "3.24.6",
+   "class": "affects the live version"
+  },
+  "snyk-php-plugin": {
+   "live": "1.9.4",
+   "class": "affects the live version"
+  },
+  "socket.io": {
+   "live": "4.5.4",
+   "class": "affects the live version"
+  },
+  "socket.io-parser": {
+   "live": "3.3.3",
+   "class": "affects the live version"
+  },
+  "solid-js": {
+   "live": "1.6.6",
+   "class": "affects the live version"
+  },
+  "speaker": {
+   "live": "0.5.4",
+   "class": "affects the live version"
+  },
+  "sqlite3": {
+   "live": "5.1.4",
+   "class": "affects the live version"
+  },
+  "stimulsoft-dashboards-js": {
+   "live": "2023.1.3",
+   "class": "affects the live version"
+  },
+  "stimulus_reflex": {
+   "live": "3.5.0-pre9",
+   "class": "affects the live version"
+  },
+  "store2": {
+   "live": "2.14.2",
+   "class": "affects the live version"
+  },
+  "storybook": {
+   "live": "7.0.0-beta.17",
+   "class": "introduced later"
+  },
+  "string-kit": {
+   "live": "0.17.7",
+   "class": "already fixed, or on another release line"
+  },
+  "style-dictionary": {
+   "live": "3.7.1",
+   "class": "introduced later"
+  },
+  "stylelint": {
+   "live": "14.16.1",
+   "class": "only withdrawn advisories"
+  },
+  "suneditor": {
+   "live": "2.44.3",
+   "class": "introduced later"
+  },
+  "survey-creator": {
+   "live": "1.9.66",
+   "class": "affects the live version"
+  },
+  "survey-pdf": {
+   "live": "1.9.66",
+   "class": "affects the live version"
+  },
+  "svelecte": {
+   "live": "3.13.0",
+   "class": "affects the live version"
+  },
+  "svelte": {
+   "live": "3.55.0",
+   "class": "affects the live version"
+  },
+  "svgo": {
+   "live": "3.0.2",
+   "class": "affects the live version"
+  },
+  "swagger-typescript-api": {
+   "live": "12.0.2",
+   "class": "affects the live version"
+  },
+  "sweetalert2": {
+   "live": "11.6.16",
+   "class": "affects the live version"
+  },
+  "swiper": {
+   "live": "9.0.0-beta.25",
+   "class": "affects the live version"
+  },
+  "synckit": {
+   "live": "0.8.4",
+   "class": "only releases that shipped malware"
+  },
+  "systeminformation": {
+   "live": "5.16.9",
+   "class": "affects the live version"
+  },
+  "tar": {
+   "live": "6.1.13",
+   "class": "affects the live version"
+  },
+  "taro-css-to-react-native": {
+   "live": "3.6.0-beta.1",
+   "class": "affects the live version"
+  },
+  "tarteaucitronjs": {
+   "live": "1.9.9",
+   "class": "affects the live version"
+  },
+  "telejson": {
+   "live": "7.0.4",
+   "class": "already fixed, or on another release line"
+  },
+  "terminal-kit": {
+   "live": "3.0.0",
+   "class": "already fixed, or on another release line"
+  },
+  "thrift": {
+   "live": "0.17.0",
+   "class": "affects the live version"
+  },
+  "tinacms": {
+   "live": "1.1.2",
+   "class": "affects the live version"
+  },
+  "tiny-secp256k1": {
+   "live": "2.2.1",
+   "class": "already fixed, or on another release line"
+  },
+  "tinymce": {
+   "live": "5.10.7",
+   "class": "affects the live version"
+  },
+  "total4": {
+   "live": "0.0.71",
+   "class": "affects the live version"
+  },
+  "tough-cookie": {
+   "live": "4.1.2",
+   "class": "affects the live version"
+  },
+  "trix": {
+   "live": "2.0.4",
+   "class": "affects the live version"
+  },
+  "ts-deepmerge": {
+   "live": "5.0.0",
+   "class": "affects the live version"
+  },
+  "tsup": {
+   "live": "6.5.0",
+   "class": "affects the live version"
+  },
+  "turbo": {
+   "live": "1.7.0-canary.5",
+   "class": "affects the live version"
+  },
+  "typed-rest-client": {
+   "live": "1.8.9",
+   "class": "already fixed, or on another release line"
+  },
+  "typeorm": {
+   "live": "0.3.12-dev.15a4eb9",
+   "class": "affects the live version"
+  },
+  "ua-parser-js": {
+   "live": "1.0.32",
+   "class": "affects the live version"
+  },
+  "underscore": {
+   "live": "1.13.6",
+   "class": "affects the live version"
+  },
+  "undici": {
+   "live": "5.14.0",
+   "class": "affects the live version"
+  },
+  "unhead": {
+   "live": "1.0.14",
+   "class": "affects the live version"
+  },
+  "unleash-server": {
+   "live": "4.19.1",
+   "class": "affects the live version"
+  },
+  "uplot": {
+   "live": "1.6.23",
+   "class": "affects the live version"
+  },
+  "urllib": {
+   "live": "3.10.0",
+   "class": "affects the live version"
+  },
+  "utilities": {
+   "live": "1.0.6",
+   "class": "affects the live version"
+  },
+  "uuid": {
+   "live": "9.0.0",
+   "class": "affects the live version"
+  },
+  "vconsole": {
+   "live": "3.15.0",
+   "class": "affects the live version"
+  },
+  "vditor": {
+   "live": "3.8.18",
+   "class": "already fixed, or on another release line"
+  },
+  "vega": {
+   "live": "5.22.1",
+   "class": "affects the live version"
+  },
+  "vega-functions": {
+   "live": "5.13.0",
+   "class": "affects the live version"
+  },
+  "vega-selections": {
+   "live": "5.4.0",
+   "class": "affects the live version"
+  },
+  "velocityjs": {
+   "live": "2.0.6",
+   "class": "affects the live version"
+  },
+  "vercel": {
+   "live": "28.10.1",
+   "class": "introduced later"
+  },
+  "vite": {
+   "live": "4.0.3",
+   "class": "affects the live version"
+  },
+  "vite-plugin-static-copy": {
+   "live": "0.13.0",
+   "class": "affects the live version"
+  },
+  "vitest": {
+   "live": "0.26.2",
+   "class": "affects the live version"
+  },
+  "vm2": {
+   "live": "3.9.13",
+   "class": "affects the live version"
+  },
+  "vnu-jar": {
+   "live": "22.9.29",
+   "class": "affects the live version"
+  },
+  "vue": {
+   "live": "3.2.45",
+   "class": "already fixed, or on another release line"
+  },
+  "vue-i18n": {
+   "live": "9.3.0-beta.12-8236c33",
+   "class": "affects the live version"
+  },
+  "vue-template-compiler": {
+   "live": "2.7.14",
+   "class": "affects the live version"
+  },
+  "vuetify": {
+   "live": "3.0.6",
+   "class": "already fixed, or on another release line"
+  },
+  "vxe-table": {
+   "live": "4.3.7",
+   "class": "affects the live version"
+  },
+  "web3-core-method": {
+   "live": "1.8.1",
+   "class": "affects the live version"
+  },
+  "web3-core-subscriptions": {
+   "live": "1.8.1",
+   "class": "affects the live version"
+  },
+  "web3-utils": {
+   "live": "4.0.1-alpha.2",
+   "class": "introduced later"
+  },
+  "webpack": {
+   "live": "5.75.0",
+   "class": "affects the live version"
+  },
+  "webpack-dev-middleware": {
+   "live": "6.0.1",
+   "class": "affects the live version"
+  },
+  "webpack-dev-server": {
+   "live": "4.11.1",
+   "class": "affects the live version"
+  },
+  "wetty": {
+   "live": "2.5.0",
+   "class": "affects the live version"
+  },
+  "whistle": {
+   "live": "2.9.39",
+   "class": "affects the live version"
+  },
+  "workerd": {
+   "live": "1.20221111.5",
+   "class": "affects the live version"
+  },
+  "wrangler": {
+   "live": "0.0.0-97282459",
+   "class": "affects the live version"
+  },
+  "ws": {
+   "live": "8.11.0",
+   "class": "affects the live version"
+  },
+  "xlsx": {
+   "live": "0.18.5",
+   "class": "affects the live version"
+  },
+  "xml-crypto": {
+   "live": "2.1.5",
+   "class": "affects the live version"
+  },
+  "xrpl": {
+   "live": "2.7.0-beta.0",
+   "class": "only releases that shipped malware"
+  },
+  "yaml": {
+   "live": "2.2.1",
+   "class": "affects the live version"
+  },
+  "yarn": {
+   "live": "1.22.19",
+   "class": "already fixed, or on another release line"
+  },
+  "yeoman-environment": {
+   "live": "3.13.0",
+   "class": "affects the live version"
+  },
+  "zod": {
+   "live": "3.20.2",
+   "class": "affects the live version"
+  },
+  "zx": {
+   "live": "7.1.1",
+   "class": "affects the live version"
+  }
+ }
+}

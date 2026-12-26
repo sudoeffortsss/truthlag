@@ -81,8 +81,8 @@ export function reduce(body: any): ReducedPackument {
     time: (body.time ?? {}) as Record<string, string>,
     distTags: (body["dist-tags"] ?? {}) as Record<string, string>,
     versions: out,
-    // Current value only. The registry keeps no history, which is why maintainer
-    // change is untestable retrospectively (BLUEPRINT.md section 3).
+    // Current value only. Every version in the page also carries its own list, which
+    // this reduction drops, so maintainer change was never tested (FINDINGS.md F19).
     maintainerCount: Array.isArray(body.maintainers) ? body.maintainers.length : 0,
   };
 }

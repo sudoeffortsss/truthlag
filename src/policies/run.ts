@@ -74,7 +74,7 @@ async function main(): Promise<void> {
     // Restricted to current universe members on purpose. `snapshot` is append-only and
     // keyed by package rather than by universe, so it still holds rows for members of
     // an earlier draw: after the scoped-package fix the universe was refrozen and 1,305
-    // packages left it while 2,617 joined, leaving snapshot with 4,520 rows against
+    // packages left it while 2,605 joined, leaving snapshot with 4,520 rows against
     // 3,215 members. Scoring the extra rows would not merely add ignorable packages, it
     // would move every rank, because rank01 is a position within the scored population
     // and popularity, age and composite are all defined on it.
