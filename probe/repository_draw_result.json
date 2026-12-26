@@ -1,0 +1,111 @@
+{
+ "resamples": 2000,
+ "seed": 20260906,
+ "cases": 643,
+ "repositories_of_the_cases": 543,
+ "most_cases_from_one_advisory": {
+  "id": "GHSA-5r98-f33j-g8h7",
+  "cases": 8
+ },
+ "policies": {
+  "age": {
+   "auc": 0.3572,
+   "packages_drawn": [
+    0.3337,
+    0.3803
+   ],
+   "repositories_drawn": [
+    0.327,
+    0.391
+   ]
+  },
+  "cadence": {
+   "auc": 0.4025,
+   "packages_drawn": [
+    0.3806,
+    0.4245
+   ],
+   "repositories_drawn": [
+    0.3774,
+    0.4312
+   ]
+  },
+  "composite": {
+   "auc": 0.3717,
+   "packages_drawn": [
+    0.348,
+    0.3938
+   ],
+   "repositories_drawn": [
+    0.3436,
+    0.4035
+   ]
+  },
+  "llm-flash-lite:forecast-blind": {
+   "auc": 0.7811,
+   "packages_drawn": [
+    0.7611,
+    0.8012
+   ],
+   "repositories_drawn": [
+    0.7577,
+    0.8044
+   ]
+  },
+  "llm-flash-lite:forecast-named": {
+   "auc": 0.8141,
+   "packages_drawn": [
+    0.7958,
+    0.8316
+   ],
+   "repositories_drawn": [
+    0.7904,
+    0.8356
+   ]
+  },
+  "llm-flash-lite:practitioner-blind": {
+   "auc": 0.5389,
+   "packages_drawn": [
+    0.5141,
+    0.5643
+   ],
+   "repositories_drawn": [
+    0.509,
+    0.5687
+   ]
+  },
+  "llm-flash-lite:practitioner-named": {
+   "auc": 0.5287,
+   "packages_drawn": [
+    0.5037,
+    0.5537
+   ],
+   "repositories_drawn": [
+    0.4954,
+    0.5599
+   ]
+  },
+  "popularity": {
+   "auc": 0.5289,
+   "packages_drawn": [
+    0.5026,
+    0.5528
+   ],
+   "repositories_drawn": [
+    0.4989,
+    0.5597
+   ]
+  },
+  "random": {
+   "auc": 0.5044,
+   "packages_drawn": [
+    0.4789,
+    0.529
+   ],
+   "repositories_drawn": [
+    0.4787,
+    0.53
+   ]
+  }
+ }
+}

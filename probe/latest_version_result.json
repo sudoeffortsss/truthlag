@@ -1,0 +1,9 @@
+{
+ "scoring_date": "2023-01-01",
+ "packages": 3204,
+ "live_is_a_prerelease": 358,
+ "live_is_on_an_older_line": 86,
+ "packages_with_a_stable_release": 3183,
+ "age_auc": 0.3572,
+ "age_auc_stable_only": 0.3678
+}

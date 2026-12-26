@@ -134,8 +134,10 @@ export async function seal(today: string): Promise<{ file: string; rows: number;
     }
   }
 
-  // The seal covers the predictions themselves, so a later edit to the file is
-  // detectable independently of git.
+  // The seal covers the predictions themselves, and it catches accidents: a cut-off file, a
+  // stray edit. It does not catch intent. It sits in the file it covers, so whoever changes
+  // the lines can change it too. What dates the file is the public commit, and GitHub's own
+  // record of the run that made it.
   const body = rows.map((r) => JSON.stringify(r)).join("\n");
   const sealHash = createHash("sha256").update(body).digest("hex");
 

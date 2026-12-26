@@ -37,11 +37,12 @@ These are the rule rows of `npm run report`, which prints the model rows beside 
 Read it as no answer.
 
 **No rule beats download count, and download count barely beats chance**: 0.529 against a
-0.504 floor, with an interval whose lower bound is 0.503. Read the second half with care.
-Controls are matched to cases on download band, so most of what download count knows is
-taken out by design ([limitations](#known-limitations-stated-first-rather-than-last)). The
-three policies built from actual health signals land far *below* chance, and the raw
-features say why:
+0.504 floor, with an interval whose lower bound is 0.503. That interval draws packages one at
+a time. Drawing whole repositories puts its lower bound at 0.499, and then it includes
+chance. Read the second half with care. Controls are matched to cases on download band, so
+most of what download count knows is taken out by design
+([limitations](#known-limitations-stated-first-rather-than-last)). The three policies built
+from actual health signals land far *below* chance, and the raw features say why:
 
 ```
               n   days stale   rel/90d   versions      downloads   repo   install hook
@@ -263,6 +264,19 @@ download counts, so `popularity` gives no package a score, in any file. Until th
 fixed, the ledger can compare the other rules with `random` but not with the control that
 matters.
 
+**The live version is the last one published, not the one `npm install` gave.** npm does not
+keep which version carried the `latest` tag on a past day. For 358 of the 3,204 packages the
+last release before 2023-01-01 was a pre-release, and for another 86 it was a fix to an older
+line. The README and `package.json` the model read come from that same release. Counting
+stable releases alone, `age` scores 0.368 instead of 0.357. (`probe/latest_version.mts`)
+
+**The intervals treat packages as independent, and many are not.** The 643 cases come from
+543 repositories, and one advisory accounts for eight of them. Drawing whole repositories
+instead of single packages widens the intervals: the model asked about advisories goes from
+[0.796, 0.832] to [0.790, 0.836], `popularity` from [0.503, 0.553] to [0.499, 0.560], and the
+model asked about adoption from [0.504, 0.554] to [0.495, 0.560]. The first result stands.
+The other two then include 0.5. (`probe/repository_draw.mts`)
+
 **The model was never shown 17 of the packages.** Eleven could not be reconstructed and
 six had no readable tarball. The results page counts them as no answer. Of the rest, 186
 shipped no README, so the model judged them on `package.json` alone, and 780 READMEs filled
@@ -309,7 +323,7 @@ packages. That is a deliberate choice — a benchmark nobody can re-run is a blo
 ```bash
 npm install
 npm run migrate     # creates the schema
-npm test            # 108 tests, including that storing the same fetch twice adds no rows
+npm test            # no network; one test is that storing the same fetch twice adds no rows
 ```
 
 The scores are not in this repository. `npm run ingest`, `npm run snapshot`, `npm run score`

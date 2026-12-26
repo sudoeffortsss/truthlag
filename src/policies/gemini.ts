@@ -14,8 +14,9 @@
  *     almost never do, which is what makes harness rule 1 load-bearing here.
  *   - Spend accumulates from `usageMetadata`, the provider's own count, not from an
  *     estimate. The gate throws rather than warns.
- *   - Every raw response is stored, so an unparseable result can be read back and
- *     argued with rather than taken on trust.
+ *   - An answer that will not parse is stored with its raw text, so it can be read back
+ *     and argued with rather than taken on trust. An answer cut off at the token limit is
+ *     not: only the reason is kept. The paid run has 190 of those.
  */
 
 import type { PGlite } from "@electric-sql/pglite";
