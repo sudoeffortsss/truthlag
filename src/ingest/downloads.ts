@@ -52,8 +52,8 @@ export async function ingestDownloads(
     batchFailures: 0,
   };
 
-  // Undocumented API limit, found by having 7 of 15 batches fail outright:
-  //
+  // npm documents this limit (npm/registry, docs/download-counts.md, "Bulk Queries"). We
+  // found it by having 7 of 15 batches fail outright:
   //     {"error":"scoped packages are not currently supported in bulk lookups"}
   //
   // A single scoped name poisons the entire batch of 128, so `@babel/core` took 127

@@ -739,7 +739,7 @@ headline is not checking the part most likely to mislead it.
 
 ---
 
-## F10 · Two undocumented API shapes, caught because the arithmetic did not add up
+## F10 · Two API shapes we did not expect, caught because the arithmetic did not add up
 
 **2026-09-06** · stage 4, fetching exact 2022-12 download volume
 
@@ -757,9 +757,13 @@ dictionary keyed by name. One code path handles every case.
 {"error":"scoped packages are not currently supported in bulk lookups"}
 ```
 
-One `@babel/core` in a batch of 128 takes 127 innocent packages down with it. Not
-documented anywhere we could find. Scoped names now go one at a time, which works fine
-on the same endpoint.
+One `@babel/core` in a batch of 128 takes 127 innocent packages down with it. Scoped
+names now go one at a time, which works fine on the same endpoint.
+
+> **Corrected 2026-12-26.** This entry used to call the limit undocumented. It is
+> documented: npm's own page (`docs/download-counts.md` in the npm/registry repository,
+> under Bulk Queries) has said since 2017 that scoped packages are not supported there. We
+> learned it from the error, not from the page.
 
 **Second, and the more instructive one: the endpoint returns two different shapes.**
 
