@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "A benchmark that asks whether npm dependency-risk signals actually predict anything.",
-  "license": "Apache-2.0",
+  "license": "UNLICENSED",
   "engines": {
     "node": ">=22.0.0"
   },

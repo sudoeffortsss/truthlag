@@ -1,6 +1,6 @@
 # Data licensing and attribution
 
-The code in this repository is Apache-2.0 (see `LICENSE`). **Data is licensed
+All rights to the code in this repository are reserved (see `LICENSE`). **Data is licensed
 separately**, because some of it is derived from sources with share-alike terms.
 
 ## Derived data: CC BY-SA 4.0

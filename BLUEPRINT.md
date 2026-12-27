@@ -349,8 +349,9 @@ no time to operate a service.
 **Thirty seconds, live** — the CLI refusing to print a headline it cannot support, then
 printing it once the unknowns are reported.
 
-Plus the versioned dataset as JSONL so results can be checked and cited, and a LICENSE,
-because an unlicensed public repository cannot legally be used or built on.
+Plus the versioned dataset as JSONL so results can be checked and cited, under a license
+that allows both (`DATA_LICENSE.md`). The code is there to be read and run, not reused
+(`LICENSE`).
 
 ---
 

@@ -247,10 +247,17 @@ raw results next to them as JSON.
 
 **Allen Cai** · [LinkedIn](https://www.linkedin.com/in/cheng-cai-woodmont/) · [GitHub](https://github.com/sudoeffortsss)
 
-**Code Apache-2.0. Data CC BY-SA 4.0** — see [`DATA_LICENSE.md`](./DATA_LICENSE.md).
-The share-alike term is inherited from [ecosyste.ms](https://ecosyste.ms), whose
-historical open data release (© 2022 Andrew Nesbitt) is what makes point-in-time
-reconstruction possible at all.
-
 Corrections and refutations are welcome and will be credited — that is rather the point
 of publishing the method before the results.
+
+---
+
+## License
+
+**Code.** Copyright 2026 Cheng (Allen) Cai. All rights reserved. You may read this code and run it on your own computer. You may not use, copy, change, or redistribute it, or present it as your own work. See [LICENSE](LICENSE).
+
+**Data.** [CC BY-SA 4.0](DATA_LICENSE.md). The share-alike term is inherited from
+[ecosyste.ms](https://ecosyste.ms), whose historical open data release (© 2022 Andrew
+Nesbitt) is what makes point-in-time reconstruction possible at all.
+
+Versions published before this change, made on 2026-12-27, were released under Apache-2.0.

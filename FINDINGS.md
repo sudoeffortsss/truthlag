@@ -780,7 +780,8 @@ That is strictly better than what we were going to build:
   provably could not have seen the outcome period
 - **Licensing was corrected before any data entered the repository.** The ecosyste.ms
   release is CC BY-SA 4.0, which propagates to anything derived from it. Code stays
-  Apache-2.0; published datasets are CC BY-SA 4.0 with attribution. See `DATA_LICENSE.md`
+  Apache-2.0; published datasets are CC BY-SA 4.0 with attribution. See `DATA_LICENSE.md`.
+  (Changed on 2026-12-27: all rights to the code are reserved now. The data keeps its license)
 - A standing rule, recorded because it nearly cost us three hours and some goodwill:
   **before building a crawler, look for the dataset**
 
