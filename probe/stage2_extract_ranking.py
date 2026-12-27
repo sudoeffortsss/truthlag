@@ -24,11 +24,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-DUMP = os.environ.get(
-    "TRUTHLAG_ECO_DUMP",
-    "/private/tmp/claude-502/-Users-projects-Documents-Claude/"
-    "1fbc2f1b-5c47-41b6-b4d3-d7ca590e0067/scratchpad/eco2022.pgdmp",
-)
+# The dump is not in this repository. DATA_LICENSE.md says which release it is.
+DUMP = os.environ.get("TRUTHLAG_ECO_DUMP", "")
 PG_RESTORE = "/opt/homebrew/opt/libpq/bin/pg_restore"
 OUT_DIR = Path(__file__).parent
 RANKING = OUT_DIR / "npm_ranking_2022-11-09.tsv"
@@ -63,6 +60,8 @@ def unescape(field: str) -> str:
 
 
 def main() -> None:
+    if not DUMP:
+        sys.exit("set TRUTHLAG_ECO_DUMP to the path of the ecosyste.ms dump packages-2022-11-09")
     if not Path(DUMP).exists():
         sys.exit(f"dump not found: {DUMP}")
 

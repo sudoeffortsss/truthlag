@@ -69,9 +69,10 @@ describe("blind", () => {
   });
 
   it("replaces an author email, which no name rule reaches", () => {
-    // mario@cure53.de is a unique key for DOMPurify.
-    const r = blind("Maintained by mario@cure53.de", "dompurify");
-    expect(r.text).not.toContain("cure53");
+    // An author's address gives a package away as surely as its name does.
+    const r = blind("Maintained by jane.doe@example.com", "dompurify");
+    expect(r.text).not.toContain("jane.doe");
+    expect(r.text).not.toContain("example.com");
     expect(r.text).toMatch(/maintainer@[\w-]+\.example/);
   });
 
